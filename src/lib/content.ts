@@ -1,3 +1,5 @@
+import { TEAM_PHOTOS } from './assets';
+
 export const contact = {
   companyName: 'KG Training & Placements',
   phone: '+91 84278 18375',
@@ -173,17 +175,23 @@ export const teamMembers: TeamMember[] = [
   {
     name: 'Sakshi Garg',
     role: 'Founder and CEO',
-    photo: '/Assests/Team%20photos/Sakshi%20Garg%20-%20Founder%20and%20CEO.jpg',
+    photo:
+      TEAM_PHOTOS.find((p) => p.fileName.startsWith('Sakshi Garg'))?.src ??
+      '/Assests/Team%20photos/Sakshi%20Garg%20-%20Founder%20and%20CEO.jpg',
   },
   {
     name: 'Sukhpreet Singh',
     role: 'Co-Founder and COO',
-    photo: '/Assests/Team%20photos/Sukhpreet%20Singh%20-%20Co-Founder%20and%20COO.jpg',
+    photo:
+      TEAM_PHOTOS.find((p) => p.fileName.startsWith('Sukhpreet Singh'))?.src ??
+      '/Assests/Team%20photos/Sukhpreet%20Singh%20-%20Co-Founder%20and%20COO.jpg',
   },
   {
     name: 'Gaurav Garg',
     role: 'Co-Founder, Training and Placement Head',
-    photo: '/Assests/Team%20photos/Gaurav%20Garg%20-%20Co-Founder%2C%20Training%20and%20Placement%20Head.jpg',
+    photo:
+      TEAM_PHOTOS.find((p) => p.fileName.startsWith('Gaurav Garg'))?.src ??
+      '/Assests/Team%20photos/Gaurav%20Garg%20-%20Co-Founder,%20Training%20and%20Placement%20Head.jpg',
   },
 ];
 

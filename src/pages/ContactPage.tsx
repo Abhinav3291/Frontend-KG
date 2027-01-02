@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { contact } from '../lib/content';
+import { COURSES } from '../data/courses';
 import { contactAPI } from '../services/api';
 import { PageHeader } from '../components/PageHeader';
 import { Section } from '../components/ui/section';
+import { MultiSelect, type SelectOption } from '../components/ui/Dropdown';
 
 interface FormData {
   name: string;
   email: string;
   phone: string;
-  subject: string;
+  topics: string[];
   message: string;
 }
 
@@ -17,15 +19,22 @@ interface FormErrors {
   name?: string;
   email?: string;
   phone?: string;
+  topics?: string;
   message?: string;
 }
+
+const TOPIC_OPTIONS: SelectOption[] = [
+  { value: 'Free Demo Class', label: 'Free Demo Class' },
+  ...COURSES.map((c) => ({ value: c.title, label: c.title })),
+  { value: 'Corporate Partnership', label: 'Corporate Partnership' },
+];
 
 const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
     phone: '',
-    subject: 'Free Demo Class / Course Inquiry',
+    topics: ['Free Demo Class'],
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
@@ -45,6 +54,9 @@ const ContactPage: React.FC = () => {
     if (formData.phone && !/^[0-9]{10}$/.test(formData.phone)) {
       nextErrors.phone = 'Please enter a valid 10-digit phone number';
     }
+    if (formData.topics.length === 0) {
+      nextErrors.topics = 'Please select at least one topic';
+    }
     if (!formData.message.trim()) nextErrors.message = 'Message is required';
 
     setErrors(nextErrors);
@@ -52,7 +64,7 @@ const ContactPage: React.FC = () => {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -69,11 +81,12 @@ const ContactPage: React.FC = () => {
     setIsSubmitting(true);
     try {
       const response = await contactAPI.send({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        subject: formData.subject,
-        message: formData.message,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        topics: formData.topics,
+        subject: formData.topics.join(', '),
+        message: formData.message.trim(),
       });
 
       if (response.success === false) {
@@ -90,7 +103,7 @@ const ContactPage: React.FC = () => {
           name: '',
           email: '',
           phone: '',
-          subject: 'Free Demo Class / Course Inquiry',
+          topics: ['Free Demo Class'],
           message: '',
         });
       }
@@ -160,7 +173,7 @@ const ContactPage: React.FC = () => {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm"
+              className="rounded-[20px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
             >
               <h2 className="text-2xl font-extrabold text-ink">Send an Inquiry</h2>
               <p className="mt-1 text-sm text-slate-600">
@@ -191,7 +204,7 @@ const ContactPage: React.FC = () => {
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    className="mt-1.5 min-h-[52px] w-full rounded-[14px] border border-slate-200 bg-soft/40 px-4 py-3 text-base focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/25"
                     placeholder="Your name"
                   />
                   {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name}</p>}
@@ -207,7 +220,7 @@ const ContactPage: React.FC = () => {
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    className="mt-1.5 min-h-[52px] w-full rounded-[14px] border border-slate-200 bg-soft/40 px-4 py-3 text-base focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/25"
                     placeholder="you@example.com"
                   />
                   {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email}</p>}
@@ -221,32 +234,34 @@ const ContactPage: React.FC = () => {
                     id="contact-phone"
                     name="phone"
                     type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
                     value={formData.phone}
                     onChange={handleChange}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    className="mt-1.5 min-h-[52px] w-full rounded-[14px] border border-slate-200 bg-soft/40 px-4 py-3 text-base focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/25"
                     placeholder="10-digit mobile number"
                   />
                   {errors.phone && <p className="mt-1 text-xs text-rose-600">{errors.phone}</p>}
                 </div>
 
                 <div>
-                  <label htmlFor="contact-subject" className="block text-sm font-bold text-ink">
-                    Topic
+                  <label htmlFor="contact-topics" className="block text-sm font-bold text-ink">
+                    Topic *
                   </label>
-                  <select
-                    id="contact-subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
-                  >
-                    <option value="Free Demo Class / Course Inquiry">Free Demo Class / Course Inquiry</option>
-                    <option value="Banking and Financial Literacy">Banking and Financial Literacy</option>
-                    <option value="Digital Marketing + AI and E-Commerce">Digital Marketing + AI and E-Commerce</option>
-                    <option value="Finance and Accounting Professional">Finance and Accounting Professional</option>
-                    <option value="Stock Market and Trading">Stock Market and Trading</option>
-                    <option value="Corporate Partnership">Corporate Partnership</option>
-                  </select>
+                  <MultiSelect
+                    id="contact-topics"
+                    value={formData.topics}
+                    onChange={(vals) => {
+                      setFormData((prev) => ({ ...prev, topics: vals }));
+                      if (vals.length > 0) {
+                        setErrors((prev) => ({ ...prev, topics: undefined }));
+                      }
+                    }}
+                    options={TOPIC_OPTIONS}
+                    placeholder="Select one or more topics"
+                    hasError={Boolean(errors.topics)}
+                  />
+                  {errors.topics && <p className="mt-1 text-xs text-rose-600">{errors.topics}</p>}
                 </div>
               </div>
 
@@ -260,7 +275,7 @@ const ContactPage: React.FC = () => {
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  className="mt-1.5 w-full resize-none rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                  className="mt-1.5 w-full resize-none rounded-[14px] border border-slate-200 bg-soft/40 px-4 py-3 text-base focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/25"
                   placeholder="Tell us what you are looking for..."
                 />
                 {errors.message && <p className="mt-1 text-xs text-rose-600">{errors.message}</p>}
@@ -269,7 +284,7 @@ const ContactPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5 disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>

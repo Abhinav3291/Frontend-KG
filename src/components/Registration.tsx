@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
@@ -12,6 +12,7 @@ import {
 import { contact } from '../lib/content';
 import { COURSES } from '../data/courses';
 import { registrationAPI } from '../services/api';
+import { MultiSelect, Select, type SelectGroup, type SelectOption } from './ui/Dropdown';
 
 type ExperienceStatus = 'Fresher' | 'Working Professional';
 
@@ -22,14 +23,17 @@ interface FormData {
   city: string;
   address: string;
   qualification: string;
+  otherQualification: string;
   institution: string;
-  graduationStartDate: string;
+  startYear: string;
+  endYear: string;
+  currentlyPursuing: boolean;
   status: ExperienceStatus;
   preferredLocation: string;
   workExperience: string;
   currentCompany: string;
   jobRole: string;
-  course: string;
+  courses: string[];
   comment: string;
 }
 
@@ -42,8 +46,70 @@ const STEP_TITLES = [
   'City & Address',
   'Education Background',
   'Experience & Preferences',
-  'Select Course & Review',
+  'Select Courses & Review',
 ];
+
+const QUALIFICATION_GROUPS: SelectGroup[] = [
+  {
+    label: 'School',
+    options: [
+      { value: '10th', label: '10th' },
+      { value: '12th', label: '12th' },
+    ],
+  },
+  {
+    label: 'Diploma',
+    options: [
+      { value: 'ITI', label: 'ITI' },
+      { value: 'Diploma / Polytechnic', label: 'Diploma / Polytechnic' },
+    ],
+  },
+  {
+    label: 'Undergraduate',
+    options: [
+      { value: 'BA', label: 'BA' },
+      { value: 'B.Com', label: 'B.Com' },
+      { value: 'BBA', label: 'BBA' },
+      { value: 'BCA', label: 'BCA' },
+      { value: 'B.Sc', label: 'B.Sc' },
+      { value: 'B.Tech / BE', label: 'B.Tech / BE' },
+      { value: 'B.Ed', label: 'B.Ed' },
+      { value: 'B.Pharm', label: 'B.Pharm' },
+      { value: 'LLB', label: 'LLB' },
+    ],
+  },
+  {
+    label: 'Postgraduate',
+    options: [
+      { value: 'MA', label: 'MA' },
+      { value: 'M.Com', label: 'M.Com' },
+      { value: 'MBA / PGDM', label: 'MBA / PGDM' },
+      { value: 'MCA', label: 'MCA' },
+      { value: 'M.Sc', label: 'M.Sc' },
+      { value: 'M.Tech / ME', label: 'M.Tech / ME' },
+      { value: 'LLM', label: 'LLM' },
+    ],
+  },
+  {
+    label: 'Other',
+    options: [
+      { value: 'CA / CS / CMA', label: 'CA / CS / CMA' },
+      { value: 'PhD', label: 'PhD' },
+      { value: 'Other', label: 'Other' },
+    ],
+  },
+];
+
+const EXPERIENCE_OPTIONS: SelectOption[] = [
+  { value: '0-1 years', label: '0–1 years' },
+  { value: '1-3 years', label: '1–3 years' },
+  { value: '3+ years', label: '3+ years' },
+];
+
+const COURSE_OPTIONS: SelectOption[] = COURSES.map((c) => ({
+  value: c.title,
+  label: c.title,
+}));
 
 const INITIAL_DATA: FormData = {
   name: '',
@@ -52,14 +118,17 @@ const INITIAL_DATA: FormData = {
   city: '',
   address: '',
   qualification: '',
+  otherQualification: '',
   institution: '',
-  graduationStartDate: '',
+  startYear: '',
+  endYear: '',
+  currentlyPursuing: false,
   status: 'Fresher',
   preferredLocation: '',
   workExperience: '',
   currentCompany: '',
   jobRole: '',
-  course: '',
+  courses: [],
   comment: '',
 };
 
@@ -74,9 +143,27 @@ export default function Registration() {
   const prefersReduced = useReducedMotion();
 
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const currentYear = new Date().getFullYear();
+
+  const startYearOptions = useMemo<SelectOption[]>(() => {
+    const list: SelectOption[] = [];
+    for (let y = currentYear; y >= currentYear - 30; y--) {
+      list.push({ value: String(y), label: String(y) });
+    }
+    return list;
+  }, [currentYear]);
+
+  const endYearOptions = useMemo<SelectOption[]>(() => {
+    const minYear = formData.startYear ? Number(formData.startYear) : currentYear - 30;
+    const list: SelectOption[] = [];
+    for (let y = currentYear; y >= minYear; y--) {
+      list.push({ value: String(y), label: String(y) });
+    }
+    return list;
+  }, [currentYear, formData.startYear]);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -85,6 +172,11 @@ export default function Registration() {
     }
     if (submitError) setSubmitError('');
   };
+
+  const resolvedQualification =
+    formData.qualification === 'Other'
+      ? formData.otherQualification.trim()
+      : formData.qualification;
 
   const validateStep = (currentStep: number): boolean => {
     const nextErrors: FormErrors = {};
@@ -113,17 +205,28 @@ export default function Registration() {
     }
 
     if (currentStep === 3) {
-      if (!formData.qualification.trim()) {
-        nextErrors.qualification = 'Please enter your highest qualification.';
+      if (!formData.qualification) {
+        nextErrors.qualification = 'Please select your highest qualification.';
+      } else if (
+        formData.qualification === 'Other' &&
+        !formData.otherQualification.trim()
+      ) {
+        nextErrors.otherQualification = 'Please specify your qualification.';
       }
       if (!formData.institution.trim()) {
         nextErrors.institution = 'Please enter your school or college name.';
+      }
+      if (!formData.startYear) {
+        nextErrors.startYear = 'Please select your start year.';
+      }
+      if (!formData.currentlyPursuing && !formData.endYear) {
+        nextErrors.endYear = 'Please select your end year.';
       }
     }
 
     if (currentStep === 4) {
       if (formData.status === 'Working Professional') {
-        if (!formData.workExperience.trim()) {
+        if (!formData.workExperience) {
           nextErrors.workExperience = 'Please select your work experience.';
         }
         if (!formData.currentCompany.trim()) {
@@ -136,8 +239,8 @@ export default function Registration() {
     }
 
     if (currentStep === 5) {
-      if (!formData.course) {
-        nextErrors.course = 'Please select a course.';
+      if (formData.courses.length === 0) {
+        nextErrors.courses = 'Please select at least one course.';
       }
     }
 
@@ -163,13 +266,17 @@ export default function Registration() {
     setIsSubmitting(true);
     setSubmitError('');
 
+    const endYearDisplay = formData.currentlyPursuing ? 'Present' : formData.endYear;
+
     try {
       const messageDetail = [
+        `Courses: ${formData.courses.join(', ')}`,
         `City: ${formData.city}`,
         `Address: ${formData.address}`,
-        `Qualification: ${formData.qualification}`,
+        `Qualification: ${resolvedQualification}`,
         `Institution: ${formData.institution}`,
-        formData.graduationStartDate ? `Passing/Start Year: ${formData.graduationStartDate}` : '',
+        `Duration: ${formData.startYear} - ${endYearDisplay}`,
+        `Currently Pursuing: ${formData.currentlyPursuing ? 'Yes' : 'No'}`,
         `Status: ${formData.status}`,
         formData.preferredLocation ? `Preferred Job Location: ${formData.preferredLocation}` : '',
         formData.status === 'Working Professional'
@@ -186,15 +293,19 @@ export default function Registration() {
         phone: formData.phone.trim(),
         city: formData.city.trim(),
         address: formData.address.trim(),
-        qualification: formData.qualification.trim(),
+        qualification: resolvedQualification,
         institution: formData.institution.trim(),
-        graduationStartDate: formData.graduationStartDate.trim(),
+        startYear: formData.startYear,
+        endYear: formData.currentlyPursuing ? undefined : formData.endYear,
+        currentlyPursuing: formData.currentlyPursuing,
+        graduationStartDate: `${formData.startYear} - ${endYearDisplay}`,
         status: formData.status,
         preferredLocation: formData.preferredLocation.trim(),
         workExperience: formData.workExperience.trim(),
         currentCompany: formData.currentCompany.trim(),
         jobRole: formData.jobRole.trim(),
-        course: formData.course,
+        courses: formData.courses,
+        course: formData.courses.join(', '),
         comment: formData.comment.trim(),
         message: messageDetail,
       });
@@ -216,7 +327,7 @@ export default function Registration() {
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
-    if (target.closest('input, textarea, select, button, a, label')) {
+    if (target.closest('input, textarea, button, a, label, [role="listbox"], [role="option"]')) {
       swipeStart.current = null;
       return;
     }
@@ -242,7 +353,7 @@ export default function Registration() {
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLFormElement>) => {
     const target = e.target as HTMLElement;
-    const isField = target.matches('input, textarea, select');
+    const isField = target.matches('input, textarea, [role="listbox"], [role="option"]');
     if (e.key === 'Enter' && !isField && step < TOTAL_STEPS) {
       e.preventDefault();
       goNext();
@@ -258,7 +369,7 @@ export default function Registration() {
   };
 
   const inputClass = (hasError?: string) =>
-    `mt-1.5 w-full rounded-2xl border px-4 py-3 text-base text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-brand/25 ${
+    `mt-1.5 min-h-[52px] w-full rounded-[14px] border px-4 py-3 text-base text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-brand/25 ${
       hasError
         ? 'border-rose-400 bg-rose-50/40 focus:border-rose-500'
         : 'border-slate-200 bg-soft/40 focus:border-brand focus:bg-white'
@@ -291,7 +402,7 @@ export default function Registration() {
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
               Thank you, <strong className="text-ink">{formData.name}</strong>. Our team will reach out shortly with Free Demo Class details for{' '}
-              <strong className="text-brand">{formData.course}</strong>.
+              <strong className="text-brand">{formData.courses.join(', ')}</strong>.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <a
@@ -499,14 +610,25 @@ export default function Registration() {
                         <label htmlFor="reg-qual" className="block text-sm font-bold text-ink">
                           Highest Qualification *
                         </label>
-                        <input
+                        <Select
                           id="reg-qual"
-                          name="qualification"
-                          type="text"
                           value={formData.qualification}
-                          onChange={handleChange}
-                          placeholder="e.g. 12th Pass, B.Com, BBA, Graduate"
-                          className={inputClass(errors.qualification)}
+                          onChange={(val) => {
+                            setFormData((prev) => ({
+                              ...prev,
+                              qualification: val,
+                              otherQualification: val === 'Other' ? prev.otherQualification : '',
+                            }));
+                            setErrors((prev) => ({
+                              ...prev,
+                              qualification: undefined,
+                              otherQualification: undefined,
+                            }));
+                          }}
+                          groups={QUALIFICATION_GROUPS}
+                          searchable
+                          placeholder="Select your highest qualification"
+                          hasError={Boolean(errors.qualification)}
                         />
                         {errors.qualification && (
                           <p className="mt-1 text-xs font-medium text-rose-600">
@@ -515,42 +637,137 @@ export default function Registration() {
                         )}
                       </div>
 
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {formData.qualification === 'Other' && (
                         <div>
-                          <label htmlFor="reg-inst" className="block text-sm font-bold text-ink">
-                            College / School Name *
+                          <label
+                            htmlFor="reg-other-qual"
+                            className="block text-sm font-bold text-ink"
+                          >
+                            Specify Qualification *
                           </label>
                           <input
-                            id="reg-inst"
-                            name="institution"
+                            id="reg-other-qual"
+                            name="otherQualification"
                             type="text"
-                            value={formData.institution}
+                            value={formData.otherQualification}
                             onChange={handleChange}
-                            placeholder="Your college or school"
-                            className={inputClass(errors.institution)}
+                            placeholder="Enter your qualification"
+                            className={inputClass(errors.otherQualification)}
                           />
-                          {errors.institution && (
+                          {errors.otherQualification && (
                             <p className="mt-1 text-xs font-medium text-rose-600">
-                              {errors.institution}
+                              {errors.otherQualification}
+                            </p>
+                          )}
+                        </div>
+                      )}
+
+                      <div>
+                        <label htmlFor="reg-inst" className="block text-sm font-bold text-ink">
+                          College / School Name *
+                        </label>
+                        <input
+                          id="reg-inst"
+                          name="institution"
+                          type="text"
+                          value={formData.institution}
+                          onChange={handleChange}
+                          placeholder="Your college or school"
+                          className={inputClass(errors.institution)}
+                        />
+                        {errors.institution && (
+                          <p className="mt-1 text-xs font-medium text-rose-600">
+                            {errors.institution}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="reg-start-year" className="block text-sm font-bold text-ink">
+                            Start Year *
+                          </label>
+                          <Select
+                            id="reg-start-year"
+                            value={formData.startYear}
+                            onChange={(val) => {
+                              setFormData((prev) => {
+                                const shouldClearEnd =
+                                  prev.endYear && Number(prev.endYear) < Number(val);
+                                return {
+                                  ...prev,
+                                  startYear: val,
+                                  endYear: shouldClearEnd ? '' : prev.endYear,
+                                };
+                              });
+                              setErrors((prev) => ({
+                                ...prev,
+                                startYear: undefined,
+                              }));
+                            }}
+                            options={startYearOptions}
+                            placeholder="Select start year"
+                            hasError={Boolean(errors.startYear)}
+                          />
+                          {errors.startYear && (
+                            <p className="mt-1 text-xs font-medium text-rose-600">
+                              {errors.startYear}
                             </p>
                           )}
                         </div>
 
                         <div>
-                          <label htmlFor="reg-grad" className="block text-sm font-bold text-ink">
-                            Passing / Start Year (Optional)
+                          <label htmlFor="reg-end-year" className="block text-sm font-bold text-ink">
+                            End Year {formData.currentlyPursuing ? '' : '*'}
                           </label>
-                          <input
-                            id="reg-grad"
-                            name="graduationStartDate"
-                            type="text"
-                            value={formData.graduationStartDate}
-                            onChange={handleChange}
-                            placeholder="e.g. 2026"
-                            className={inputClass()}
-                          />
+                          {formData.currentlyPursuing ? (
+                            <div
+                              id="reg-end-year"
+                              aria-disabled="true"
+                              className="mt-1.5 flex min-h-[52px] w-full cursor-not-allowed items-center rounded-[14px] border border-slate-200 bg-slate-100 px-4 text-base font-semibold text-slate-500"
+                            >
+                              Present
+                            </div>
+                          ) : (
+                            <Select
+                              id="reg-end-year"
+                              value={formData.endYear}
+                              onChange={(val) => {
+                                setFormData((prev) => ({ ...prev, endYear: val }));
+                                setErrors((prev) => ({ ...prev, endYear: undefined }));
+                              }}
+                              options={endYearOptions}
+                              placeholder="Select end year"
+                              hasError={Boolean(errors.endYear)}
+                            />
+                          )}
+                          {errors.endYear && !formData.currentlyPursuing && (
+                            <p className="mt-1 text-xs font-medium text-rose-600">
+                              {errors.endYear}
+                            </p>
+                          )}
                         </div>
                       </div>
+
+                      <label className="inline-flex cursor-pointer items-center gap-2.5 pt-1 text-sm font-semibold text-ink">
+                        <input
+                          type="checkbox"
+                          checked={formData.currentlyPursuing}
+                          onChange={(e) => {
+                            const checked = e.target.checked;
+                            setFormData((prev) => ({
+                              ...prev,
+                              currentlyPursuing: checked,
+                              endYear: checked ? '' : prev.endYear,
+                            }));
+                            if (checked) {
+                              setErrors((prev) => ({ ...prev, endYear: undefined }));
+                            }
+                          }}
+                          className="h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
+                        />
+                        Currently pursuing
+                      </label>
                     </>
                   )}
 
@@ -569,7 +786,7 @@ export default function Registration() {
                                 onClick={() =>
                                   setFormData((prev) => ({ ...prev, status: option }))
                                 }
-                                className={`min-h-[48px] rounded-2xl border px-4 py-3 text-sm font-bold transition-colors ${
+                                className={`min-h-[48px] rounded-[14px] border px-4 py-3 text-sm font-bold transition-colors ${
                                   formData.status === option
                                     ? 'border-brand bg-brand text-white shadow-sm'
                                     : 'border-slate-200 bg-soft/50 text-ink hover:border-brand'
@@ -588,18 +805,17 @@ export default function Registration() {
                             <label htmlFor="reg-exp" className="block text-sm font-bold text-ink">
                               Experience *
                             </label>
-                            <select
+                            <Select
                               id="reg-exp"
-                              name="workExperience"
                               value={formData.workExperience}
-                              onChange={handleChange}
-                              className={inputClass(errors.workExperience)}
-                            >
-                              <option value="">Select</option>
-                              <option value="0-1 years">0–1 years</option>
-                              <option value="1-3 years">1–3 years</option>
-                              <option value="3+ years">3+ years</option>
-                            </select>
+                              onChange={(val) => {
+                                setFormData((prev) => ({ ...prev, workExperience: val }));
+                                setErrors((prev) => ({ ...prev, workExperience: undefined }));
+                              }}
+                              options={EXPERIENCE_OPTIONS}
+                              placeholder="Select"
+                              hasError={Boolean(errors.workExperience)}
+                            />
                             {errors.workExperience && (
                               <p className="mt-1 text-xs font-medium text-rose-600">
                                 {errors.workExperience}
@@ -669,25 +885,24 @@ export default function Registration() {
                   {step === 5 && (
                     <>
                       <div>
-                        <label htmlFor="reg-course" className="block text-sm font-bold text-ink">
-                          Select Course *
+                        <label htmlFor="reg-courses" className="block text-sm font-bold text-ink">
+                          Select Course(s) *
                         </label>
-                        <select
-                          id="reg-course"
-                          name="course"
-                          value={formData.course}
-                          onChange={handleChange}
-                          className={inputClass(errors.course)}
-                        >
-                          <option value="">Choose a course</option>
-                          {COURSES.map((c) => (
-                            <option key={c.id} value={c.title}>
-                              {c.title}
-                            </option>
-                          ))}
-                        </select>
-                        {errors.course && (
-                          <p className="mt-1 text-xs font-medium text-rose-600">{errors.course}</p>
+                        <MultiSelect
+                          id="reg-courses"
+                          value={formData.courses}
+                          onChange={(vals) => {
+                            setFormData((prev) => ({ ...prev, courses: vals }));
+                            if (vals.length > 0) {
+                              setErrors((prev) => ({ ...prev, courses: undefined }));
+                            }
+                          }}
+                          options={COURSE_OPTIONS}
+                          placeholder="Choose one or more courses"
+                          hasError={Boolean(errors.courses)}
+                        />
+                        {errors.courses && (
+                          <p className="mt-1 text-xs font-medium text-rose-600">{errors.courses}</p>
                         )}
                       </div>
 
@@ -714,7 +929,9 @@ export default function Registration() {
                           <div><strong className="text-ink">Phone:</strong> {formData.phone}</div>
                           <div><strong className="text-ink">Email:</strong> {formData.email}</div>
                           <div><strong className="text-ink">City:</strong> {formData.city}</div>
-                          <div><strong className="text-ink">Education:</strong> {formData.qualification}</div>
+                          <div>
+                            <strong className="text-ink">Education:</strong> {resolvedQualification} ({formData.startYear}–{formData.currentlyPursuing ? 'Present' : formData.endYear})
+                          </div>
                           <div><strong className="text-ink">Status:</strong> {formData.status}</div>
                         </div>
                       </div>

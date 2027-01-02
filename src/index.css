@@ -28,3 +28,25 @@ body {
   background-image: radial-gradient(#d5ddf0 1px, transparent 1.5px);
   background-size: 26px 26px;
 }
+
+.kg-dropdown-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(25, 68, 170, 0.3) transparent;
+}
+
+.kg-dropdown-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kg-dropdown-scroll::-webkit-scrollbar-button {
+  display: none;
+}
+
+.kg-dropdown-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kg-dropdown-scroll::-webkit-scrollbar-thumb {
+  background: rgba(25, 68, 170, 0.3);
+  border-radius: 9999px;
+}

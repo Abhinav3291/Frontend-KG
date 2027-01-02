@@ -48,7 +48,8 @@ export interface RegistrationData {
   city?: string;
   address?: string;
   comment?: string;
-  course: string;
+  course?: string;
+  courses?: string[];
   status?: string;
   qualification?: string;
   preferredLocation?: string;
@@ -56,6 +57,9 @@ export interface RegistrationData {
   currentCompany?: string;
   institution?: string;
   jobRole?: string;
+  startYear?: string;
+  endYear?: string;
+  currentlyPursuing?: boolean;
   graduationStartDate?: string;
   message?: string; // combined detail string used in emails
 }
@@ -64,7 +68,8 @@ export interface ContactData {
   name: string;
   email: string;
   phone?: string;
-  subject: string;
+  subject?: string;
+  topics?: string[];
   message: string;
 }
 

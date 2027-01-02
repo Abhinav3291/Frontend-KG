@@ -118,12 +118,14 @@ export default function AboutPage() {
               key={member.name}
               className="overflow-hidden rounded-[20px] border border-brand/15 bg-white shadow-sm"
             >
-              <img
-                src={member.photo}
-                alt={`${member.name} — ${member.role}`}
-                loading="lazy"
-                className="h-64 w-full object-cover object-top"
-              />
+              <div className="aspect-[4/4] w-full overflow-hidden bg-soft">
+                <img
+                  src={member.photo}
+                  alt={`${member.name} — ${member.role}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
               <div className="p-5 text-center">
                 <h3 className="text-lg font-extrabold text-ink">{member.name}</h3>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-brand sm:text-sm">
