@@ -34,7 +34,7 @@ const ContactPage: React.FC = () => {
     name: '',
     email: '',
     phone: '',
-    topics: ['Free Demo Class'],
+    topics: [],
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
