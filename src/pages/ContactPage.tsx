@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { contact } from '../lib/content';
 import { contactAPI } from '../services/api';
+import { PageHeader } from '../components/PageHeader';
+import { Section } from '../components/ui/section';
 
 interface FormData {
   name: string;
@@ -104,19 +106,17 @@ const ContactPage: React.FC = () => {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-4 py-6 text-center sm:px-6 md:py-8 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
+      <PageHeader
+        title={
+          <>
             Contact <span className="text-brand">KG Training &amp; Placements</span>
-          </h1>
-          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
-            Book a Free Demo Class, ask about batches, or connect for corporate hiring.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+        subtitle="Book a Free Demo Class, ask about batches, or connect for corporate hiring."
+      />
 
-      <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <Section firstAfterHeader className="bg-white">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Contact Details */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-[20px] border border-brand/15 bg-soft p-6 text-ink shadow-sm sm:p-8">
@@ -286,7 +286,7 @@ const ContactPage: React.FC = () => {
             </form>
           </div>
         </div>
-      </section>
+      </Section>
     </div>
   );
 };

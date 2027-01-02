@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Award, BookOpen, Handshake, ShieldCheck, Users } from 'lucide-react';
 import { contact, registrations, teamMembers } from '../lib/content';
-import { Reveal } from '../components/MotionPrimitives';
+import { PageHeader } from '../components/PageHeader';
+import { Section } from '../components/ui/section';
 import OpeningStorySection from '../components/OpeningStorySection';
 import InstructorSection from '../components/InstructorSection';
 
@@ -12,21 +13,19 @@ export default function AboutPage() {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-4 py-6 text-center sm:px-6 md:py-8 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
+      <PageHeader
+        title={
+          <>
             About <span className="text-brand">KG Training &amp; Placements</span>
-          </h1>
-          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
-            Bridging degrees and corporate careers from campus to corporate.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+        subtitle="Bridging degrees and corporate careers from campus to corporate."
+      />
 
-      <section className="border-b border-slate-100 px-4 py-12 sm:px-6 md:py-[72px] lg:px-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <Section firstAfterHeader className="border-b border-slate-100 bg-white">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-soft shadow-xl">
+            <div className="overflow-hidden rounded-[20px] border border-brand/15 bg-soft shadow-sm">
               <img
                 src="/images/about.png"
                 alt="KG Training & Placements team"
@@ -35,7 +34,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="space-y-5 text-base leading-relaxed text-slate-600 lg:col-span-7 md:text-lg">
+          <div className="space-y-4 text-sm leading-relaxed text-slate-600 lg:col-span-7 md:text-base">
             <h2 className="text-2xl font-extrabold text-ink">
               Bridging Degrees and Corporate Careers
             </h2>
@@ -50,109 +49,92 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Story, Vision, Promise */}
-      <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <Reveal>
-            <div className="h-full rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
-                <BookOpen className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-xl font-extrabold text-ink">Our Story</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Started with a clear focus on closing the employability gap in Punjab and beyond, growing into a trusted platform for job-oriented education.
-              </p>
+      <Section className="bg-white">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          <div className="h-full rounded-[20px] border border-brand/15 bg-white p-5 shadow-sm sm:p-6">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-soft text-brand">
+              <BookOpen className="h-5 w-5" />
             </div>
-          </Reveal>
+            <h3 className="mt-4 text-lg font-extrabold text-brand">Our Story</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Started with a clear focus on closing the employability gap in Punjab and beyond, growing into a trusted platform for job-oriented education.
+            </p>
+          </div>
 
-          <Reveal>
-            <div className="h-full rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-white">
-                <Users className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-xl font-extrabold text-ink">Our Vision</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                To be the gateway to success where every motivated student has access to practical training and genuine career opportunities.
-              </p>
+          <div className="h-full rounded-[20px] border border-brand/15 bg-white p-5 shadow-sm sm:p-6">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-soft text-brand">
+              <Users className="h-5 w-5" />
             </div>
-          </Reveal>
+            <h3 className="mt-4 text-lg font-extrabold text-brand">Our Vision</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              To be the gateway to success where every motivated student has access to practical training and genuine career opportunities.
+            </p>
+          </div>
 
-          <Reveal>
-            <div className="h-full rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
-                <Handshake className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 text-xl font-extrabold text-ink">Our Promise</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Practical-first training, honest guidance, and free placement support for every learner who commits to building their skills.
-              </p>
+          <div className="h-full rounded-[20px] border border-brand/15 bg-white p-5 shadow-sm sm:p-6">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-soft text-brand">
+              <Handshake className="h-5 w-5" />
             </div>
-          </Reveal>
+            <h3 className="mt-4 text-lg font-extrabold text-brand">Our Promise</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Practical-first training, honest guidance, and free placement support for every learner who commits to building their skills.
+            </p>
+          </div>
         </div>
-      </section>
+      </Section>
 
       {/* Registrations */}
-      <section className="bg-soft py-14">
-        <div className="mx-auto max-w-7xl px-5">
-          <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand">
-              Recognitions
-            </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-ink">
-              Registrations &amp; <span className="text-brand">Certifications</span>
-            </h2>
-          </div>
+      <Section className="bg-soft">
+        <h2 className="mb-4 text-center text-2xl font-extrabold text-ink md:text-3xl">
+          Registrations &amp; <span className="text-brand">Certifications</span>
+        </h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {registrations.map((reg) => (
-              <div
-                key={reg.title}
-                className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm"
-              >
-                <ShieldCheck className="h-7 w-7 text-brand" />
-                <h3 className="mt-4 text-lg font-extrabold text-ink">{reg.title}</h3>
-                <p className="mt-2 text-sm text-slate-600">{reg.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">
-        <div className="text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand">
-            Leadership
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold text-ink md:text-4xl">
-            Meet Our <span className="text-brand">Team</span>
-          </h2>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {teamMembers.map((member) => (
-            <Reveal key={member.name}>
-              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-xl">
-                <img
-                  src={member.photo}
-                  alt={`${member.name} — ${member.role}`}
-                  loading="lazy"
-                  className="h-72 w-full object-cover object-top"
-                />
-                <div className="p-6 text-center">
-                  <h3 className="text-xl font-extrabold text-ink">{member.name}</h3>
-                  <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-                    <Award className="h-4 w-4" />
-                    {member.role}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          {registrations.map((reg) => (
+            <div
+              key={reg.title}
+              className="rounded-[20px] border border-brand/15 bg-white p-5 shadow-sm sm:p-6"
+            >
+              <ShieldCheck className="h-6 w-6 text-brand" />
+              <h3 className="mt-3 text-lg font-extrabold text-ink">{reg.title}</h3>
+              <p className="mt-1.5 text-sm text-slate-600">{reg.description}</p>
+            </div>
           ))}
         </div>
-      </section>
+      </Section>
+
+      {/* Team */}
+      <Section className="bg-white">
+        <h2 className="mb-4 text-center text-2xl font-extrabold text-ink md:text-3xl">
+          Meet Our <span className="text-brand">Team</span>
+        </h2>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          {teamMembers.map((member) => (
+            <div
+              key={member.name}
+              className="overflow-hidden rounded-[20px] border border-brand/15 bg-white shadow-sm"
+            >
+              <img
+                src={member.photo}
+                alt={`${member.name} — ${member.role}`}
+                loading="lazy"
+                className="h-64 w-full object-cover object-top"
+              />
+              <div className="p-5 text-center">
+                <h3 className="text-lg font-extrabold text-ink">{member.name}</h3>
+                <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-brand sm:text-sm">
+                  <Award className="h-4 w-4" />
+                  {member.role}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
 
       {/* Sukhpreet Sir & Founder's Voice */}
       <InstructorSection />

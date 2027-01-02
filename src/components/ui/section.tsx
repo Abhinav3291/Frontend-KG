@@ -6,6 +6,7 @@ interface SectionProps {
   className?: string;
   containerClassName?: string;
   id?: string;
+  firstAfterHeader?: boolean;
 }
 
 export function Section({
@@ -13,15 +14,15 @@ export function Section({
   className = '',
   containerClassName = '',
   id,
+  firstAfterHeader = false,
 }: SectionProps) {
+  const padding = firstAfterHeader
+    ? 'pt-4 pb-6 md:pt-5 md:pb-8'
+    : 'py-6 md:py-8';
+
   return (
-    <section 
-      id={id}
-      className={`py-12 md:py-16 lg:py-20 ${className}`}
-    >
-      <Container className={containerClassName}>
-        {children}
-      </Container>
+    <section id={id} className={`${padding} ${className}`}>
+      <Container className={containerClassName}>{children}</Container>
     </section>
   );
 }

@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { EVENT_GALLERY } from '../lib/assets';
 import { contact } from '../lib/content';
+import { PageHeader } from '../components/PageHeader';
+import { Section } from '../components/ui/section';
+import { FilterChips } from '../components/FilterChips';
 
 export default function GalleryPage() {
   const [activeFolder, setActiveFolder] = useState<string>('All');
@@ -11,6 +14,11 @@ export default function GalleryPage() {
   useEffect(() => {
     document.title = `Gallery | ${contact.companyName}`;
   }, []);
+
+  const folderNames = useMemo(
+    () => ['All', ...EVENT_GALLERY.map((g) => g.folder)],
+    []
+  );
 
   const photos = useMemo(() => {
     const folders =
@@ -43,55 +51,30 @@ export default function GalleryPage() {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-4 pb-4 pt-4 text-center sm:px-6 md:pb-5 md:pt-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
+      <PageHeader
+        title={
+          <>
             Event <span className="text-brand">Gallery</span>
-          </h1>
-          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
-            Campus sessions, certificate ceremonies, and community events across Punjab.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+        subtitle="Campus sessions, certificate ceremonies, and community events across Punjab."
+      />
 
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
-        {/* Filter tabs */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveFolder('All');
+      <Section firstAfterHeader className="bg-white">
+        <div className="mb-4">
+          <FilterChips
+            items={folderNames}
+            selected={activeFolder}
+            onSelect={(folder) => {
+              setActiveFolder(folder);
               setLightboxIdx(null);
             }}
-            className={`rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
-              activeFolder === 'All'
-                ? 'bg-brand text-white shadow-sm'
-                : 'border border-brand/15 bg-white text-ink hover:border-brand hover:text-brand'
-            }`}
-          >
-            All
-          </button>
-          {EVENT_GALLERY.map((g) => (
-            <button
-              key={g.folder}
-              type="button"
-              onClick={() => {
-                setActiveFolder(g.folder);
-                setLightboxIdx(null);
-              }}
-              className={`rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
-                activeFolder === g.folder
-                  ? 'bg-brand text-white shadow-sm'
-                  : 'border border-brand/15 bg-white text-ink hover:border-brand hover:text-brand'
-              }`}
-            >
-              {g.folder}
-            </button>
-          ))}
+            fadeColorClass="from-white"
+          />
         </div>
 
         {/* Masonry grid */}
-        <div className="mt-6 columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
+        <div className="columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3">
           {photos.map((photo, idx) => (
             <button
               key={`${photo.folder}-${photo.name}-${idx}`}
@@ -108,7 +91,7 @@ export default function GalleryPage() {
             </button>
           ))}
         </div>
-      </section>
+      </Section>
 
       {/* Lightbox */}
       {activePhoto && lightboxIdx !== null && (

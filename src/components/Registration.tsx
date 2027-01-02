@@ -267,7 +267,7 @@ export default function Registration() {
   const remainingCards = TOTAL_STEPS - step;
 
   return (
-    <section id="registration-form" className="bg-soft py-8 md:py-12">
+    <section id="registration-form" className="bg-soft py-6 md:py-8">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-brand">

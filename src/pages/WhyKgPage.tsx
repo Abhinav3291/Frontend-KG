@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Briefcase, Building2, CheckCircle2, GraduationCap, Handshake, Shield, Target, Users, Zap } from 'lucide-react';
 import { contact, whyChooseKg } from '../lib/content';
-import { Reveal } from '../components/MotionPrimitives';
+import { PageHeader } from '../components/PageHeader';
+import { Section } from '../components/ui/section';
 
 const studentFeatures = [
   {
@@ -51,85 +52,80 @@ export default function WhyKgPage() {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-4 py-6 text-center sm:px-6 md:py-8 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
+      <PageHeader
+        title={
+          <>
             Why <span className="text-brand">KG Training &amp; Placements</span>
-          </h1>
-          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
-            Bridging ambitious learners and corporate hiring teams with practical online training.
-          </p>
-
-          <div className="mt-4 inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
-            <button
-              type="button"
-              onClick={() => setActiveTab('students')}
-              className={`rounded-full px-6 py-2.5 text-sm font-bold transition-colors ${
-                activeTab === 'students'
-                  ? 'bg-brand text-white'
-                  : 'text-slate-600 hover:text-brand'
-              }`}
-            >
-              Existing &amp; New Students
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('corporates')}
-              className={`rounded-full px-6 py-2.5 text-sm font-bold transition-colors ${
-                activeTab === 'corporates'
-                  ? 'bg-brand text-white'
-                  : 'text-slate-600 hover:text-brand'
-              }`}
-            >
-              Corporates
-            </button>
-          </div>
+          </>
+        }
+        subtitle="Bridging ambitious learners and corporate hiring teams with practical online training."
+      >
+        <div className="inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+          <button
+            type="button"
+            onClick={() => setActiveTab('students')}
+            className={`rounded-full px-5 py-2 text-sm font-bold transition-colors ${
+              activeTab === 'students'
+                ? 'bg-brand text-white'
+                : 'text-slate-600 hover:text-brand'
+            }`}
+          >
+            Existing &amp; New Students
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('corporates')}
+            className={`rounded-full px-5 py-2 text-sm font-bold transition-colors ${
+              activeTab === 'corporates'
+                ? 'bg-brand text-white'
+                : 'text-slate-600 hover:text-brand'
+            }`}
+          >
+            Corporates
+          </button>
         </div>
-      </section>
+      </PageHeader>
 
-      <section className="mx-auto max-w-7xl px-5 py-14">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <Section firstAfterHeader className="bg-white">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
           {features.map((f) => {
             const Icon = f.icon;
             return (
-              <Reveal key={f.title}>
-                <div className="h-full rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-xl">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h2 className="mt-5 text-xl font-extrabold text-ink">{f.title}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.description}</p>
+              <div
+                key={f.title}
+                className="h-full rounded-[20px] border border-brand/15 bg-white p-5 shadow-sm sm:p-6"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-soft text-brand">
+                  <Icon className="h-5 w-5" />
                 </div>
-              </Reveal>
+                <h2 className="mt-4 text-lg font-extrabold text-brand">{f.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.description}</p>
+              </div>
             );
           })}
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
           {whyChooseKg.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-3xl bg-soft p-6"
-            >
-              <CheckCircle2 className="h-6 w-6 text-brand" />
-              <h3 className="mt-4 text-lg font-extrabold text-ink">{item.title}</h3>
-              <p className="mt-2 text-sm text-slate-600">{item.description}</p>
+            <div key={item.title} className="rounded-[20px] border border-brand/15 bg-soft p-5 sm:p-6">
+              <CheckCircle2 className="h-5 w-5 text-brand" />
+              <h3 className="mt-3 text-base font-extrabold text-ink">{item.title}</h3>
+              <p className="mt-1.5 text-sm text-slate-600">{item.description}</p>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* Partner With Us */}
-      <section className="border-t border-brand/10 bg-soft py-8 text-ink md:py-12">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+      <Section className="border-t border-brand/10 bg-soft text-center text-ink">
+        <div className="mx-auto max-w-4xl">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brand shadow-sm">
             <Handshake className="h-6 w-6" />
           </div>
-          <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Partner With Us</h2>
+          <h2 className="mt-3 text-2xl font-extrabold md:text-3xl">Partner With Us</h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
             Hiring for banking, finance, sales, or digital marketing roles, or hosting a college placement workshop? Connect with our team in Bathinda.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white"
@@ -148,7 +144,7 @@ export default function WhyKgPage() {
             </a>
           </div>
         </div>
-      </section>
+      </Section>
     </div>
   );
 }

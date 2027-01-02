@@ -60,7 +60,7 @@ export default function CertificateSection() {
   );
 
   return (
-    <section className="bg-white py-8 md:py-12">
+    <section className="bg-white py-6 md:py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[55%_1fr] lg:gap-12">
           {/* Heading (mobile: 1st, desktop: right top) */}

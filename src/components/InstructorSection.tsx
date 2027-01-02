@@ -79,7 +79,7 @@ const InstructorSection = () => {
   }, []);
 
   return (
-    <Section className={cn('bg-gray-50 -mb-16 -mt-16 mb-16')}>
+    <Section className={cn('bg-soft')}>
       <Container>
         <div className="h-full w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Instructor Image */}

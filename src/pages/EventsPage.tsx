@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
-import { Calendar, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { contact } from '../lib/content';
 import { EVENTS } from '../data/events';
 import { Reveal } from '../components/MotionPrimitives';
+import { PageHeader } from '../components/PageHeader';
+import { Section } from '../components/ui/section';
 
 const EventsPage = () => {
   useEffect(() => {
@@ -14,84 +16,72 @@ const EventsPage = () => {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-4 py-6 text-center sm:px-6 md:py-8 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
+      <PageHeader
+        title={
+          <>
             Events &amp; <span className="text-brand">College Visits</span>
-          </h1>
-          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
-            Campus sessions, internships, certificate ceremonies, and community events across Punjab.
-          </p>
-        </div>
-      </section>
+          </>
+        }
+        subtitle="Campus sessions, internships, certificate ceremonies, and community events across Punjab."
+      />
 
-      {/* Events */}
-      <section className="mx-auto max-w-7xl px-5 py-14">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand">
-          <Calendar className="h-4 w-4" />
-          Events &amp; Internships
-        </div>
-        <h2 className="mt-2 text-3xl font-extrabold text-ink">KG Events</h2>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {/* Events (no repeated heading) */}
+      <Section firstAfterHeader className="bg-white">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
           {eventsList.map((ev) => (
             <Reveal key={ev.id}>
-              <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-xl">
+              <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-brand/15 bg-white shadow-sm">
                 <img
                   src={ev.photos[0]}
                   alt={ev.title}
                   loading="lazy"
-                  className="h-52 w-full object-cover"
+                  className="h-48 w-full object-cover"
                 />
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-brand">
                     <MapPin className="h-3.5 w-3.5" />
                     {ev.place}
                     {ev.date ? ` · ${ev.date}` : ''}
                   </div>
-                  <h3 className="mt-2 text-lg font-extrabold text-ink">{ev.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{ev.description}</p>
+                  <h2 className="mt-2 text-lg font-extrabold text-ink">{ev.title}</h2>
+                  <p className="mt-1.5 text-sm text-slate-600">{ev.description}</p>
                 </div>
               </div>
             </Reveal>
           ))}
         </div>
-      </section>
+      </Section>
 
       {/* College Visits */}
-      <section className="bg-soft py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-5">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand">
-            <MapPin className="h-4 w-4" />
-            30+ Colleges Visited
-          </div>
-          <h2 className="mt-2 text-3xl font-extrabold text-ink">College Visits</h2>
+      <Section className="bg-soft">
+        <h2 className="mb-4 text-2xl font-extrabold text-ink md:text-3xl">
+          College <span className="text-brand">Visits</span>
+        </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {collegeVisits.map((visit) => (
-              <Reveal key={visit.id}>
-                <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-xl">
-                  <img
-                    src={visit.photos[0]}
-                    alt={visit.title}
-                    loading="lazy"
-                    className="h-52 w-full object-cover"
-                  />
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-brand">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {visit.place}
-                      {visit.date ? ` · ${visit.date}` : ''}
-                    </div>
-                    <h3 className="mt-2 text-lg font-extrabold text-ink">{visit.title}</h3>
-                    <p className="mt-2 text-sm text-slate-600">{visit.description}</p>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          {collegeVisits.map((visit) => (
+            <Reveal key={visit.id}>
+              <div className="flex h-full flex-col overflow-hidden rounded-[20px] border border-brand/15 bg-white shadow-sm">
+                <img
+                  src={visit.photos[0]}
+                  alt={visit.title}
+                  loading="lazy"
+                  className="h-48 w-full object-cover"
+                />
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-brand">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {visit.place}
+                    {visit.date ? ` · ${visit.date}` : ''}
                   </div>
+                  <h3 className="mt-2 text-lg font-extrabold text-ink">{visit.title}</h3>
+                  <p className="mt-1.5 text-sm text-slate-600">{visit.description}</p>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </Section>
     </div>
   );
 };
