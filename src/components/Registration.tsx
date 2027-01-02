@@ -259,8 +259,8 @@ export default function Registration() {
     setStep((s) => Math.max(1, s - 1));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleExplicitSubmit = async () => {
+    if (isSubmitting || step !== TOTAL_STEPS) return;
     if (!validateStep(5)) return;
 
     setIsSubmitting(true);
@@ -354,6 +354,10 @@ export default function Registration() {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLFormElement>) => {
     const target = e.target as HTMLElement;
     const isField = target.matches('input, textarea, [role="listbox"], [role="option"]');
+    if (e.key === 'Enter' && target.matches('input')) {
+      e.preventDefault();
+      return;
+    }
     if (e.key === 'Enter' && !isField && step < TOTAL_STEPS) {
       e.preventDefault();
       goNext();
@@ -448,7 +452,7 @@ export default function Registration() {
             )}
 
             <form
-              onSubmit={handleSubmit}
+              onSubmit={(e) => e.preventDefault()}
               onKeyDown={handleKeyDown}
               className="relative touch-pan-y overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8"
             >
@@ -954,6 +958,7 @@ export default function Registration() {
 
                 {step < TOTAL_STEPS ? (
                   <button
+                    key="next-step-btn"
                     type="button"
                     onClick={goNext}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand px-7 py-2.5 text-sm font-bold text-white shadow-sm transition-transform hover:-translate-y-0.5"
@@ -963,7 +968,9 @@ export default function Registration() {
                   </button>
                 ) : (
                   <button
-                    type="submit"
+                    key="submit-app-btn"
+                    type="button"
+                    onClick={handleExplicitSubmit}
                     disabled={isSubmitting}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand px-7 py-2.5 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5 disabled:opacity-60"
                   >
