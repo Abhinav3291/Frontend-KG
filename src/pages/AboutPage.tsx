@@ -87,7 +87,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Registrations */}
-      <Section className="bg-soft">
+      <Section className="bg-white">
         <h2 className="mb-4 text-center text-2xl font-extrabold text-ink md:text-3xl">
           Registrations &amp; <span className="text-brand">Certifications</span>
         </h2>

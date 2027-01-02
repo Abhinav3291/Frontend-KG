@@ -53,7 +53,7 @@ const EventsPage = () => {
       </Section>
 
       {/* College Visits */}
-      <Section className="bg-soft">
+      <Section className="bg-white">
         <h2 className="mb-4 text-2xl font-extrabold text-ink md:text-3xl">
           College <span className="text-brand">Visits</span>
         </h2>

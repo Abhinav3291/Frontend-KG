@@ -13,37 +13,26 @@
   --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
-/* Base styles */
-body {
+/* Scoped to .course-sales-page so global body/section styles are not affected */
+.course-sales-page {
   font-family: 'Inter', sans-serif;
   font-size: 16px;
-  color: var(--text-color);
-  background-color: #f9fafb;
+  color: #1f2937;
   line-height: 1.6;
-  margin: 0;
-  padding: 0;
-}
-
-/* Main container */
-.course-sales-page {
   max-width: 1200px;
   margin: 4rem auto;
   padding: 2rem 1rem;
-  background-color: var(--background);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  transition: var(--transition);
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
-/* Section default */
-section {
-  margin: 4rem 0;
-  padding: 4rem 2rem;
-  border-radius: var(--radius-lg);
-  transition: var(--transition);
+.course-sales-page section {
+  margin: 2rem 0;
+  padding: 2rem 1rem;
+  border-radius: 12px;
   position: relative;
   overflow: hidden;
-  /* No shadow or background here by default */
 }
 
 /* Specific background for selected sections */

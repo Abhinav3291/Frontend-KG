@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface FilterChipsProps {
@@ -15,14 +15,24 @@ export function FilterChips({
   fadeColorClass = 'from-white',
 }: FilterChipsProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const chipRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  useEffect(() => {
-    const el = chipRefs.current[selected];
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+  const handleChipClick = (item: string, btn: HTMLButtonElement) => {
+    onSelect(item);
+    const container = scrollerRef.current;
+    if (!container) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const btnRect = btn.getBoundingClientRect();
+    const pad = window.innerWidth >= 768 ? 48 : 16;
+
+    if (btnRect.left < containerRect.left + pad) {
+      const delta = btnRect.left - (containerRect.left + pad);
+      container.scrollTo({ left: container.scrollLeft + delta, behavior: 'smooth' });
+    } else if (btnRect.right > containerRect.right - pad) {
+      const delta = btnRect.right - (containerRect.right - pad);
+      container.scrollTo({ left: container.scrollLeft + delta, behavior: 'smooth' });
     }
-  }, [selected]);
+  };
 
   const scrollByAmount = (dir: -1 | 1) => {
     if (!scrollerRef.current) return;
@@ -57,11 +67,8 @@ export function FilterChips({
           return (
             <button
               key={item}
-              ref={(el) => {
-                chipRefs.current[item] = el;
-              }}
               type="button"
-              onClick={() => onSelect(item)}
+              onClick={(e) => handleChipClick(item, e.currentTarget)}
               className={`flex-shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                 active
                   ? 'bg-brand text-white shadow-sm'

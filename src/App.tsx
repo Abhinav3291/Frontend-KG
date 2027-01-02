@@ -25,18 +25,29 @@ import AdminLayout from './Admin/pages/AdminLayout.tsx';
 import AdminCertificates from './Admin/pages/AdminCertificates.tsx';
 import ProtectedRoute from './components/ProtectedRoute.tsx';
 
+if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
+
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
 const MainLayout = () => (
   <>
     <Navbar />
-    <main>
+    <main className="pt-[64px] md:pt-[76px]">
       <Outlet />
     </main>
     <Footer />
@@ -59,7 +70,7 @@ const App = () => {
   return (
     <Router>
       <ScrollToTop />
-      <div className="overflow-x-hidden font-sans text-ink">
+      <div className="overflow-x-clip font-sans text-ink">
         <Routes>
           {/* Main Website Routes */}
           <Route element={<MainLayout />}>

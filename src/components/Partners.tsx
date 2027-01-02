@@ -3,7 +3,7 @@ import { LogoStrip, Reveal } from './MotionPrimitives';
 
 const Partners = () => {
   return (
-    <section className="border-y border-slate-100 bg-white py-6 md:py-8">
+    <section className="bg-white py-6 md:py-8">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal>
           <p className="text-center text-xs font-bold uppercase tracking-widest text-brand">

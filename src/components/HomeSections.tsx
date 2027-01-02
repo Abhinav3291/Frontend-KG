@@ -170,7 +170,7 @@ export function HomeMiddleSections() {
       </Section>
 
       {/* Success Stories directly below Courses */}
-      <Section className="bg-soft">
+      <Section className="bg-white">
         <Reveal>
           <div className="mb-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <div>
@@ -189,7 +189,7 @@ export function HomeMiddleSections() {
             </Link>
           </div>
 
-          <SuccessStoriesSection limitOnHome fadeColorClass="from-soft" />
+          <SuccessStoriesSection limitOnHome fadeColorClass="from-white" />
         </Reveal>
       </Section>
 
@@ -223,7 +223,7 @@ export function HomeMiddleSections() {
       </Section>
 
       {/* How it works (light cards) */}
-      <Section className="bg-soft">
+      <Section className="bg-white">
         <Reveal>
           <h2 className="mb-4 text-center text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
             How It <span className="text-brand">Works</span>
@@ -261,7 +261,7 @@ export function HomeMiddleSections() {
       )}
 
       {/* Google Reviews */}
-      <Section className="bg-soft">
+      <Section className="bg-white">
         <Reveal>
           <div className="mb-4 flex items-center justify-between gap-4">
             <h2 className="text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
@@ -351,7 +351,7 @@ export function HomeMiddleSections() {
       </Section>
 
       {/* Events & College Visits */}
-      <Section className="bg-soft">
+      <Section className="bg-white">
         <Reveal>
           <div className="mb-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <h2 className="text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
@@ -396,7 +396,7 @@ export function HomeMiddleSections() {
 
 export function HomeBottomSections() {
   return (
-    <Section className="dots bg-white" containerClassName="max-w-4xl">
+    <Section className="bg-white" containerClassName="max-w-4xl">
       <Reveal>
         <h2 className="mb-4 text-center text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
           Frequently Asked <span className="text-brand">Questions</span>

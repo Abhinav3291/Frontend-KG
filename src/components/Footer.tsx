@@ -2,17 +2,18 @@ import { Link } from 'react-router-dom';
 import { Download, ExternalLink, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { contact, courses, registrations, stats } from '../lib/content';
 import { OTHER_ASSETS } from '../lib/assets';
+import CountUp from './CountUp';
 
 const Footer = () => {
   return (
     <>
-      {/* Slim pale stats strip just above the footer */}
-      <section aria-label="KG Training & Placements Highlights" className="border-t border-brand/10 bg-soft">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-brand/10 px-4 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 md:py-5 lg:px-8">
+      {/* Slim stats strip just above the footer */}
+      <section aria-label="KG Training & Placements Highlights" className="border-t border-slate-100 bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-brand/10 px-4 py-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center justify-center py-2 text-center sm:py-1">
               <span className="text-2xl font-extrabold tracking-tight text-brand sm:text-3xl">
-                {stat.value}
+                <CountUp value={stat.value} />
               </span>
               <span className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-ink/75">
                 {stat.label}

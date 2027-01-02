@@ -4,9 +4,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  section {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+}
+
 html {
-  scroll-padding-top: 72px;
-  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
 }
 
 body {

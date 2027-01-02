@@ -116,7 +116,7 @@ export default function WhyKgPage() {
         </div>
       </Section>
 
-      <Section className="border-t border-brand/10 bg-soft text-center text-ink">
+      <Section className="border-t border-slate-100 bg-white text-center text-ink">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brand shadow-sm">
             <Handshake className="h-6 w-6" />

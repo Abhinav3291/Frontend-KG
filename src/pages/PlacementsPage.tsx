@@ -25,7 +25,7 @@ const PlacementsPage = () => {
         <SuccessStoriesSection fadeColorClass="from-white" />
       </Section>
 
-      <Section className="border-t border-slate-100 bg-soft">
+      <Section className="border-t border-slate-100 bg-white">
         <h2 className="mb-4 text-center text-2xl font-extrabold text-ink">
           Confirmed Hiring <span className="text-brand">Network</span>
         </h2>

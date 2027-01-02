@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import '../styles/CourseSales.css';
 
 import { Section } from './ui/section';
 import { Container } from './ui/container';
@@ -79,7 +78,7 @@ const InstructorSection = () => {
   }, []);
 
   return (
-    <Section className={cn('bg-soft')}>
+    <Section className={cn('bg-white')}>
       <Container>
         <div className="h-full w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Instructor Image */}
