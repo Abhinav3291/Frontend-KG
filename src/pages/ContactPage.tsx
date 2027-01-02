@@ -1,17 +1,14 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Instagram, MailIcon, PhoneIcon } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { contact } from '../lib/content';
 import { contactAPI } from '../services/api';
-import { Alert, Snackbar, CircularProgress } from '@mui/material';
-import { FaWhatsapp } from 'react-icons/fa';
 
 interface FormData {
   name: string;
   email: string;
   phone: string;
-  message: string;
   subject: string;
+  message: string;
 }
 
 interface FormErrors {
@@ -19,389 +16,281 @@ interface FormErrors {
   email?: string;
   phone?: string;
   message?: string;
-  subject?: string;
 }
-
-type SnackbarState = {
-  open: boolean;
-  message: string;
-  severity: 'success' | 'error' | 'info';
-};
 
 const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
     phone: '',
+    subject: 'Free Demo Class / Course Inquiry',
     message: '',
-    subject: 'General Inquiry'
   });
-
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [snackbar, setSnackbar] = useState<SnackbarState>({
-    open: false,
-    message: '',
-    severity: 'info',
-  });
+  const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  const navigate = useNavigate();
+  useEffect(() => {
+    document.title = `Contact | ${contact.companyName}`;
+  }, []);
 
   const validateForm = (): boolean => {
-    const newErrors: FormErrors = {};
-    
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
+    const nextErrors: FormErrors = {};
+    if (!formData.name.trim()) nextErrors.name = 'Name is required';
+    if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) {
+      nextErrors.email = 'Please enter a valid email address';
     }
-    
-    if (!formData.email) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Email is invalid';
-    }
-    
     if (formData.phone && !/^[0-9]{10}$/.test(formData.phone)) {
-      newErrors.phone = 'Please enter a valid 10-digit phone number';
+      nextErrors.phone = 'Please enter a valid 10-digit phone number';
     }
-    
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
-    }
-    
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    if (!formData.message.trim()) nextErrors.message = 'Message is required';
+
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-    
-    // Clear error when user starts typing
+    setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name as keyof FormErrors]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
-  };
-
-  const handleCloseSnackbar = () => {
-    setSnackbar(prev => ({ ...prev, open: false }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    if (!validateForm()) {
-      setSnackbar({
-        open: true,
-        message: 'Please fix the errors in the form',
-        severity: 'error'
-      });
-      return;
-    }
+    setStatus(null);
+    if (!validateForm()) return;
 
     setIsSubmitting(true);
-    
     try {
-      await contactAPI.send({
+      const response = await contactAPI.send({
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
         subject: formData.subject,
-        message: formData.message
-      });
-      
-      // Reset form on success
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        message: '',
-        subject: 'General Inquiry'
+        message: formData.message,
       });
 
-      handleWhatsAppMessage();
-      
-      setSnackbar({
-        open: true,
-        message: 'Thank you for your message! We will get back to you soon.',
-        severity: 'success'
-      });
-      
-      // Optionally navigate to home after a delay
-      setTimeout(() => {
-        navigate('/');
-      }, 2000);
-      
-    } catch (error) {
-      console.error('Error submitting contact form:', error);
-      setSnackbar({
-        open: true,
-        message: 'Failed to send message. Please try again later.',
-        severity: 'error'
+      if (response.success === false) {
+        setStatus({
+          type: 'error',
+          message: response.message || 'Could not send your message. Please try WhatsApp or email.',
+        });
+      } else {
+        setStatus({
+          type: 'success',
+          message: 'Thank you! Your inquiry has been received. Our team will reach out shortly.',
+        });
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          subject: 'Free Demo Class / Course Inquiry',
+          message: '',
+        });
+      }
+    } catch {
+      setStatus({
+        type: 'error',
+        message: 'Something went wrong while sending. Please message us on WhatsApp.',
       });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleWhatsAppMessage = () => {
-    if (!formData.name || !formData.message) {
-      setSnackbar({
-        open: true,
-        message: 'Please fill in at least Name and Message to send via WhatsApp',
-        severity: 'info'
-      });
-      return;
-    }
-
-    const phoneNumber = "918427818375";
-    
-    let whatsappMessage = `*New Inquiry via Website*\n\n`;
-    whatsappMessage += `👤 *Name:* ${formData.name}\n`;
-    whatsappMessage += `📧 *Email:* ${formData.email}\n`;
-    whatsappMessage += `📱 *Phone:* ${formData.phone || 'N/A'}\n`;
-    whatsappMessage += `📝 *Subject:* ${formData.subject}\n`;
-    whatsappMessage += `� *Message:* ${formData.message}\n`;
-
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-    console.log(url)
-    window.open(url, '_blank');
-
-  };
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      className="min-h-screen bg-gray-100 py-16 mt-16"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Left Section - Contact Information */}
-          <div className="flex flex-col justify-center">
-             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="mb-8"
-            >
-              <img 
-                src="/images/contactus.png" 
-                alt="Contact Us Illustration" 
-                className="max-w-md mx-auto object-contain h-64 rounded-full block"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "https://illustrations.popsy.co/amber/surr-mailing.svg";
-                }} 
-              />
-            </motion.div>
+    <div className="bg-white">
+      <section className="dots border-b border-slate-100 px-5 py-14 text-center md:py-20">
+        <div className="mx-auto max-w-3xl">
+          <span className="inline-block rounded-full bg-soft px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand">
+            Get In Touch
+          </span>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink md:text-5xl">
+            Contact <span className="text-brand">KG Training &amp; Placements</span>
+          </h1>
+          <p className="mt-4 text-base text-slate-600 md:text-lg">
+            Book a Free Demo Class, ask about course fees and upcoming batches, or connect for corporate hiring.
+          </p>
+        </div>
+      </section>
 
-            {/* <motion.h1
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 text-center"
-            >
-              Contact Us
-            </motion.h1> */}
-            
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-base sm:text-lg text-gray-700 mb-8 leading-relaxed text-center"
-            >
-              We're here to help! Whether you have a question about our services, need assistance with your account, or want to provide feedback, our team is ready to assist you. Feel free to reach out to us.
-            </motion.p>
+      <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Contact Details */}
+          <div className="space-y-6 lg:col-span-5">
+            <div className="rounded-3xl bg-ink p-8 text-white shadow-xl">
+              <h2 className="text-2xl font-extrabold">Bathinda Office</h2>
+              <p className="mt-2 text-sm text-slate-300">
+                Reach out by phone, email, or WhatsApp for quick answers.
+              </p>
 
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="space-y-6 mb-8 flex flex-col items-center"
-            >
-              <div className="flex gap-2 items-center justify-center">
-                {/* <p className="text-sm text-gray-600 mb-1 font-bold">Email:</p> */}
-                <a 
-                  href="mailto:kgtrainingandplacement@gmail.com" 
-                  className="text-lg sm:text-xl font-bold text-gray-900 hover:text-gray-700 transition-colors flex items-center justify-center gap-2"
-                >
-                  <MailIcon className='w-5 h-5 text-[#1944AB]'/>
-                  <span className=' text-[#1944AB] text-sm'>kgtrainingandplacement@gmail.com</span>
-                </a>
-              </div>
-              
-              <div className="flex gap-2 items-center justify-center">
-                {/* <p className="text-sm text-gray-600 mb-1 font-bold">Phone:</p> */}
-                <a 
-                  href="tel:+918427818375" 
-                  className="text-lg sm:text-xl font-bold text-gray-900 hover:text-gray-700 transition-colors flex items-center justify-center gap-2"
-                >
-                  <PhoneIcon className='w-5 h-5 text-[#1944AB]'/>
-                  <span className=' text-[#1944AB] text-sm'>+91 84278 18375</span>
-                </a>
-              </div>
-              
-              <div className="flex gap-2 items-center justify-center">
-                {/* <p className="text-sm text-gray-600 mb-1 font-bold">Instagram:</p> */}
-                <a 
-                  href="https://www.instagram.com/kg_trainingsandplacements?igsh=dmxsZmgyNTc4NzI3/" 
-                  className="text-lg sm:text-xl font-bold text-gray-900 hover:text-gray-700 transition-colors flex items-center justify-center gap-2"
-                >
-                  <Instagram className='w-5 h-5 text-[#1944AB]'/>
-                  <span className=' text-[#1944AB] text-sm'>Kg Training And Placements</span></a>
+              <div className="mt-7 space-y-5 text-sm">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-light" />
+                  <span>{contact.address}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="h-5 w-5 flex-shrink-0 text-brand-light" />
+                  <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className="hover:underline">
+                    {contact.phone}
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="h-5 w-5 flex-shrink-0 text-brand-light" />
+                  <a href={`mailto:${contact.email}`} className="break-all hover:underline">
+                    {contact.email}
+                  </a>
+                </div>
               </div>
 
-              <div className="flex gap-2 items-center justify-center">
-                {/* <p className="text-sm text-gray-600 mb-1 font-bold">WhatsApp:</p> */}
-                <a 
-                  href="https://wa.me/918427818375" 
-                  className="text-lg sm:text-xl font-bold text-gray-900 hover:text-gray-700 transition-colors flex items-center justify-center gap-2"
-                >
-                  <FaWhatsapp className='w-5 h-5 text-[#1944AB]'/>
-                  <span className=' text-[#1944AB] text-sm'>Kg Training And Placements</span></a>
-              </div>
-            </motion.div>
+              <a
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Chat on WhatsApp
+              </a>
+            </div>
           </div>
 
-          {/* Right Section - Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 lg:p-10"
-          >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                  Name {errors.name && <span className="text-red-500 text-xs">({errors.name})</span>}
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3 rounded-lg border ${errors.name ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-gray-900`}
-                  required
-                  placeholder="Enter your name"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  Email {errors.email && <span className="text-red-500 text-xs">({errors.email})</span>}
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3 rounded-lg border ${errors.email ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-gray-900`}
-                  required
-                  placeholder="Enter your email"
-                />
-              </div>
+          {/* Enquiry Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm"
+            >
+              <h2 className="text-2xl font-extrabold text-ink">Send an Inquiry</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Fill out the form below and our team will respond shortly.
+              </p>
 
-              <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                  Phone {errors.phone && <span className="text-red-500 text-xs">({errors.phone})</span>}
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3 rounded-lg border ${errors.phone ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-gray-900`}
-                  placeholder="Enter your phone number (optional)"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                  Subject
-                </label>
-                <select
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-900 bg-white"
-                >
-                  <option value="General Inquiry">General Inquiry</option>
-                  <option value="Course Information">Course Information</option>
-                  <option value="Admission Process">Admission Process</option>
-                  <option value="Technical Support">Technical Support</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  How can we help you? {errors.message && <span className="text-red-500 text-xs">({errors.message})</span>}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={6}
-                  className={`w-full px-4 py-3 rounded-lg border ${errors.message ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-gray-900 resize-none`}
-                  required
-                  placeholder="Enter your message here..."
-                />
-              </div>
-
-              <div className="flex justify-end gap-4 flex-wrap">
-                
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors flex items-center gap-2 font-medium ${
-                    isSubmitting ? 'opacity-75 cursor-not-allowed' : ''
+              {status && (
+                <div
+                  className={`mt-5 flex items-start gap-2.5 rounded-2xl p-4 text-sm font-medium ${
+                    status.type === 'success'
+                      ? 'bg-emerald-50 text-emerald-800'
+                      : 'bg-rose-50 text-rose-800'
                   }`}
                 >
-                  {isSubmitting ? (
-                    <>
-                      <CircularProgress size={20} color="inherit" />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      Send Message
-                      <ArrowRight className="w-5 h-5" />
-                    </>
-                  )}
-                </button>
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0" />
+                  <span>{status.message}</span>
+                </div>
+              )}
+
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className="block text-sm font-bold text-ink">
+                    Full Name *
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    placeholder="Your name"
+                  />
+                  {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name}</p>}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-email" className="block text-sm font-bold text-ink">
+                    Email *
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    placeholder="you@example.com"
+                  />
+                  {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email}</p>}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-phone" className="block text-sm font-bold text-ink">
+                    Phone Number
+                  </label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    placeholder="10-digit mobile number"
+                  />
+                  {errors.phone && <p className="mt-1 text-xs text-rose-600">{errors.phone}</p>}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-subject" className="block text-sm font-bold text-ink">
+                    Topic
+                  </label>
+                  <select
+                    id="contact-subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                  >
+                    <option value="Free Demo Class / Course Inquiry">Free Demo Class / Course Inquiry</option>
+                    <option value="Banking and Financial Literacy">Banking and Financial Literacy</option>
+                    <option value="Digital Marketing + AI and E-Commerce">Digital Marketing + AI and E-Commerce</option>
+                    <option value="Finance and Accounting Professional">Finance and Accounting Professional</option>
+                    <option value="Stock Market and Trading">Stock Market and Trading</option>
+                    <option value="Corporate Partnership">Corporate Partnership</option>
+                  </select>
+                </div>
               </div>
+
+              <div className="mt-5">
+                <label htmlFor="contact-message" className="block text-sm font-bold text-ink">
+                  Message *
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                  placeholder="Tell us what you are looking for..."
+                />
+                {errors.message && <p className="mt-1 text-xs text-rose-600">{errors.message}</p>}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" />
+                    Send Message
+                  </>
+                )}
+              </button>
             </form>
-          </motion.div>
+          </div>
         </div>
-      </div>
-      
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={6000}
-        onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      >
-        <Alert
-          onClose={handleCloseSnackbar}
-          severity={snackbar.severity}
-          variant="filled"
-          sx={{ width: '100%' }}
-        >
-          {snackbar.message}
-        </Alert>
-      </Snackbar>
-    </motion.div>
+      </section>
+    </div>
   );
 };
 

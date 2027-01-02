@@ -1,21 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Reset default margins and paddings */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+html {
+  scroll-padding-top: 80px;
+  scroll-behavior: smooth;
 }
 
-/* Remove default margin from the body */
+html,
+body,
+#root {
+  height: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
+  color: #0b0d12;
+  background-color: #ffffff;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Ensure html and body take full height */
-html, body, #root {
-  height: 100%;
+.dots {
+  background-image: radial-gradient(#d5ddf0 1px, transparent 1.5px);
+  background-size: 26px 26px;
 }

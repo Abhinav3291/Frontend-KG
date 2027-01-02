@@ -46,38 +46,30 @@ const industryNetworkData = [
     icon: Building2,
   },
   {
-        name: 'Mr Ravi Jha',
-        title: 'Chartered Accountant',
-        company: 'Bhattacharya and associates',
-        subtitle: 'Chartered Accountant',
-        image: '/images/network/ravi.jpg',
-        icon: Building2
-    },
-    {
-        name: 'Mr Tinku Sharma',
-        title: 'Chartered Accountant',
-        company: 'Mahindra and Mahindra',
-        subtitle: 'Chartered Accountant',
-        image: '/images/network/tinku.jpg',
-        icon: Building2
-    },
-     {
-        name: 'Mr Gaurav Garg',
-        title: 'Area Manager',
-        company: 'Cholamandalam Bank',
-        subtitle: 'Area Manager',
-        image: '/images/network/gaurav.jpg',
-        icon: Building2
-    },
-    {
-        name: 'CA Kulwinder Maan',
-        title: 'Senior SOX audit',
-        company: 'KPMG',
-        subtitle: 'Senior SOX audit',
-        image: '/images/network/kulvinder_maan.jpeg',
-        icon: Building2
-    },
-    
+    name: 'Mr Ravi Jha',
+    title: 'Chartered Accountant',
+    company: 'Bhattacharya and associates',
+    subtitle: 'Chartered Accountant',
+    image: '/images/network/ravi.jpg',
+    icon: Building2
+  },
+  {
+    name: 'Mr Tinku Sharma',
+    title: 'Chartered Accountant',
+    company: 'Mahindra and Mahindra',
+    subtitle: 'Chartered Accountant',
+    image: '/images/network/tinku.jpg',
+    icon: Building2
+  },
+  {
+    name: 'CA Kulwinder Maan',
+    title: 'Senior SOX audit',
+    company: 'KPMG',
+    subtitle: 'Senior SOX audit',
+    image: '/images/network/kulvinder_maan.jpeg',
+    icon: Building2
+  },
+  
 ];
 
 const IndustryNetworkCard = ({ member }: { member: (typeof industryNetworkData)[0] }) => {
@@ -191,5 +183,3 @@ const IndustryNetworkCarousel = () => {
 };
 
 export default IndustryNetworkCarousel;
-
-

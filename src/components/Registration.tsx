@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { COURSES } from "../data/courses";
 import { registrationAPI } from "../services/api";
 import { 
   Loader2, 
@@ -70,7 +71,7 @@ const Registration = () => {
     phone: "",
     address: "",
     comment: "",
-    course: "Banking and Finance Course",
+    course: "",
     status: 'Fresher',
     qualification: "",
     preferredLocation: "",
@@ -120,6 +121,9 @@ const Registration = () => {
 
     if (!formData.address.trim()) newErrors.address = "Address is required";
     else if (formData.address.trim().length < 10) newErrors.address = "Please provide a more detailed address";
+    
+    // Course validation
+    if (!formData.course) newErrors.course = "Course is required";
     
     // New Validations
     if (!formData.qualification.trim()) newErrors.qualification = "Qualification is required";
@@ -238,7 +242,7 @@ Comments: ${formData.comment || 'No comments'}`;
         phone: "",
         address: "",
         comment: "",
-        course: "Banking and Finance Course",
+        course: "",
         status: 'Fresher',
         qualification: "",
         preferredLocation: "",
@@ -891,7 +895,7 @@ Comments: ${formData.comment || 'No comments'}`;
                   className="flex items-center gap-2 text-sm font-semibold text-gray-700"
                 >
                   <BookOpen className="h-4 w-4 text-blue-600" />
-                  Select Course
+                  Select Course *
                 </label>
                 <div className="relative">
                   <select
@@ -905,16 +909,23 @@ Comments: ${formData.comment || 'No comments'}`;
                       "w-full pl-11 pr-10 py-3 border-2 rounded-lg appearance-none",
                       "transition-all duration-200",
                       "focus:outline-none focus:ring-2 focus:ring-[#1944AA] focus:ring-offset-2",
-                      focusedField === 'course'
+                      errors.course
+                        ? "border-red-500 bg-red-50"
+                        : focusedField === 'course'
                         ? "border-[#1944AA] bg-blue-50/50"
                         : "border-gray-300 bg-white hover:border-gray-400"
                     )}
                   >
-                    <option value="Banking and Finance Course">Banking and Finance Course</option>
+                    <option value="">Select a course</option>
+                    {COURSES.map((c) => (
+                      <option key={c.id} value={c.title}>
+                        {c.title}
+                      </option>
+                    ))}
                   </select>
                   <BookOpen className={cn(
                     "absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 transition-colors duration-200 pointer-events-none",
-                    focusedField === 'course' ? "text-blue-600" : "text-gray-400"
+                    errors.course ? "text-red-500" : focusedField === 'course' ? "text-blue-600" : "text-gray-400"
                   )} />
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
                     <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -922,6 +933,12 @@ Comments: ${formData.comment || 'No comments'}`;
                     </svg>
                   </div>
                 </div>
+                {errors.course && (
+                  <p className="text-sm text-red-600 flex items-center gap-1 animate-in slide-in-from-top-1">
+                    <AlertCircle className="h-3 w-3" />
+                    {errors.course}
+                  </p>
+                )}
               </div>
 
               {/* Comments Field */}

@@ -1,141 +1,157 @@
-import { motion } from 'framer-motion';
-import { Section } from '../components/ui/section';
-import { Container } from '../components/ui/container';
-import { BookOpen, Users, Handshake } from 'lucide-react';
+import { useEffect } from 'react';
+import { Award, BookOpen, Handshake, ShieldCheck, Users } from 'lucide-react';
+import { contact, registrations, teamMembers } from '../lib/content';
+import { Reveal } from '../components/MotionPrimitives';
+import OpeningStorySection from '../components/OpeningStorySection';
+import InstructorSection from '../components/InstructorSection';
 
-const AboutPage = () => {
+export default function AboutPage() {
+  useEffect(() => {
+    document.title = `About | ${contact.companyName}`;
+  }, []);
+
   return (
-    <Section className="bg-white py-20 md:py-28 text-gray-900 border-t border-gray-100">
-      <Container>
-        {/* --- Top Section: Company Profile --- */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-20">
-          
-          {/* Left Column: Heading & Image */}
-          <div className="lg:col-span-5 flex flex-col gap-8">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-bold leading-tight text-gray-900"
-            >
-              Campus to, <br /> 
-              <span className="text-blue-600">Corporate.</span>
-            </motion.h1>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="relative w-full aspect-[4/3] bg-blue-50 overflow-hidden rounded-2xl shadow-lg"
-            >
-              <img 
-                src="/images/about.png" 
-                alt="KG Training Team"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+    <div className="bg-white">
+      <section className="dots border-b border-slate-100 px-5 py-14 md:py-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <span className="inline-block rounded-full bg-soft px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand">
+              About KG
+            </span>
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl">
+              Campus to <span className="text-brand">Corporate.</span>
+            </h1>
+            <div className="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-soft shadow-xl">
+              <img
+                src="/images/about.png"
+                alt="KG Training & Placements team"
+                className="aspect-[4/3] w-full object-cover"
               />
-               <div className="absolute inset-0 bg-blue-900/10 mix-blend-multiply" />
-            </motion.div>
+            </div>
           </div>
 
-          {/* Right Column: About Text */}
-          <div className="lg:col-span-7 pt-4 lg:pt-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-            >
-              <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                 <span className="w-8 h-1 bg-blue-600 rounded-full" />
-                 About KG Training & Placements
-              </h2>
-              
-              <div className="space-y-6 text-gray-600 text-lg leading-relaxed">
-                <p>
-                  <strong className="text-gray-900">KG Training & Placements</strong> is a premier institute dedicated to bridging the gap between ambitious students and the corporate banking world.
-                </p>
-                <p>
-                  We noticed a common problem: many students have degrees but lack the specific practical skills that banks and NBFCs are looking for. On the other side, companies struggle to find ready-to-work talent.
-                </p>
-                <p>
-                  That's where we come in. We offer specialized training programs designed by industry experts. We don't just teach theory; we prepare you for the real job. 
-                </p>
-                <p>
-                  From interview preparation to understanding core banking concepts, we are with you at every step. Our goal is to make sure every student we train walks into their interview with confidence and walks out with a job offer.
-                </p>
+          <div className="space-y-5 text-base leading-relaxed text-slate-600 lg:col-span-7 md:text-lg">
+            <h2 className="text-2xl font-extrabold text-ink">
+              Bridging Degrees and Corporate Careers
+            </h2>
+            <p>
+              <strong className="text-ink">{contact.companyName}</strong> is dedicated to bridging the gap between ambitious students and corporate opportunities across banking, finance, digital marketing, and stock markets.
+            </p>
+            <p>
+              Many graduates hold degrees but lack the practical workflows and interview readiness that employers expect. We solve that through live online sessions led by working professionals.
+            </p>
+            <p>
+              From practical tools and weekly assessments to scored mock interviews and placement referrals, we support students at every step of their transition from campus to corporate.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Story, Vision, Promise */}
+      <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <Reveal>
+            <div className="h-full rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
+                <BookOpen className="h-6 w-6" />
               </div>
-            </motion.div>
+              <h3 className="mt-5 text-xl font-extrabold text-ink">Our Story</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Started with a clear focus on closing the employability gap in Punjab and beyond, growing into a trusted platform for job-oriented education.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal>
+            <div className="h-full rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-white">
+                <Users className="h-6 w-6" />
+              </div>
+              <h3 className="mt-5 text-xl font-extrabold text-ink">Our Vision</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                To be the gateway to success where every motivated student has access to practical training and genuine career opportunities.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal>
+            <div className="h-full rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
+                <Handshake className="h-6 w-6" />
+              </div>
+              <h3 className="mt-5 text-xl font-extrabold text-ink">Our Promise</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Practical-first training, honest guidance, and free placement support for every learner who commits to building their skills.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Registrations */}
+      <section className="bg-soft py-14">
+        <div className="mx-auto max-w-7xl px-5">
+          <div className="text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand">
+              Recognitions
+            </span>
+            <h2 className="mt-2 text-3xl font-extrabold text-ink">
+              Registrations &amp; <span className="text-brand">Certifications</span>
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {registrations.map((reg) => (
+              <div
+                key={reg.title}
+                className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm"
+              >
+                <ShieldCheck className="h-7 w-7 text-brand" />
+                <h3 className="mt-4 text-lg font-extrabold text-ink">{reg.title}</h3>
+                <p className="mt-2 text-sm text-slate-600">{reg.description}</p>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        {/* --- Divider --- */}
-        <div className="w-full h-px bg-gray-100 mb-20" />
-
-        {/* --- Bottom Section: 3 Columns --- */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-          
-          {/* Column 1 */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-            className="group relative p-6 -m-6 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-xl border border-transparent hover:border-blue-100"
-          >
-             <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-indigo-50/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-blue-200">
-                <BookOpen className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-700 transition-colors">Our Beginning</h3>
-            <p className="text-gray-600 leading-relaxed text-sm md:text-base">
-              We started recently with a clear focus: to fix the employment gap in the banking sector. What began as a small initiative has quickly grown into a trusted name for quality banking education.
-            </p>
-          </motion.div>
-
-          {/* Column 2 */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="group relative p-6 -m-6 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-xl border border-transparent hover:border-blue-100"
-          >
-             <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-indigo-50/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-blue-200">
-                <Users className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-700 transition-colors">Our Vision</h3>
-            <p className="text-gray-600 leading-relaxed text-sm md:text-base">
-              To be the "Gateway to Success" for students. We envision a future where every motivated student has access to the right training and the right opportunities to build a stable career.
-            </p>
-          </motion.div>
-
-          {/* Column 3 */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.6 }}
-            className="group relative p-6 -m-6 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-xl border border-transparent hover:border-blue-100"
-          >
-             <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-indigo-50/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm border border-blue-200">
-                <Handshake className="w-6 h-6" />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-700 transition-colors">Our Promise</h3>
-            <p className="text-gray-600 leading-relaxed text-sm md:text-base">
-              We stick by our values of quality and honesty. We don't just provide courses; we provide careers. We promise to support our students until they achieve their professional goals.
-            </p>
-          </motion.div>
-
+      {/* Team */}
+      <section className="mx-auto max-w-7xl px-5 py-14 md:py-20">
+        <div className="text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-brand">
+            Leadership
+          </span>
+          <h2 className="mt-2 text-3xl font-extrabold text-ink md:text-4xl">
+            Meet Our <span className="text-brand">Team</span>
+          </h2>
         </div>
-      </Container>
-    </Section>
-  );
-};
 
-export default AboutPage;;
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {teamMembers.map((member) => (
+            <Reveal key={member.name}>
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-xl">
+                <img
+                  src={member.photo}
+                  alt={`${member.name} — ${member.role}`}
+                  loading="lazy"
+                  className="h-72 w-full object-cover object-top"
+                />
+                <div className="p-6 text-center">
+                  <h3 className="text-xl font-extrabold text-ink">{member.name}</h3>
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                    <Award className="h-4 w-4" />
+                    {member.role}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Sukhpreet Sir & Founder's Voice */}
+      <InstructorSection />
+      <OpeningStorySection />
+    </div>
+  );
+}

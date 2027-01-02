@@ -48,7 +48,7 @@ const TechnicalHead = () => {
     const socialLinks = [
         {
             platform: 'email',
-            url: 'mailto:contact@example.com',
+            url: 'mailto:kgtrainingandplacement@gmail.com',
             label: 'Send an email',
         },
     ];

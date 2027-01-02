@@ -1,118 +1,112 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { Container } from './ui/container';
-import { Button } from './ui/button';
-import { cn } from '../lib/utils';
+import { contact } from '../lib/content';
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const navigate = useNavigate();
+const links: [string, string][] = [
+  ['Home', '/'],
+  ['About', '/about'],
+  ['Courses', '/courses'],
+  ['Placements', '/placements'],
+  ['Events', '/events'],
+  ['Why KG', '/why-kg'],
+  ['Contact', '/contact'],
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Why KG', path: '/why-kg' },
-    { name: 'About', path: '/about' },
-    { name: 'Contact', path: '/contact' },
-  ];
-
-  const isActive = (path: string) => location.pathname === path;
-
-  const scrollToRegistration = () => {
-    setIsOpen(false);
-    
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const element = document.getElementById('registration-form');
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-    } else {
-      const element = document.getElementById('registration-form');
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+  const handleDemoClick = () => {
+    setOpen(false);
+    if (location.pathname === '/') {
+      const el = document.getElementById('registration-form');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
       }
     }
+    navigate('/contact');
   };
 
+  const items = links.map(([label, to]) => (
+    <NavLink
+      key={to}
+      to={to}
+      end={to === '/'}
+      onClick={() => setOpen(false)}
+      className={({ isActive }) =>
+        `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+          isActive
+            ? 'bg-brand text-white shadow-sm'
+            : 'text-slate-600 hover:text-brand'
+        }`
+      }
+    >
+      {label}
+    </NavLink>
+  ));
+
   return (
-    <header className="bg-white shadow-sm top-0 z-50 fixed w-full ">
-      <Container className="flex justify-between items-center">
-
-        {/* Logo and Brand */}
-        <div className="flex items-center">
+    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+        <Link
+          to="/"
+          onClick={() => setOpen(false)}
+          className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-ink sm:text-xl"
+        >
           <img
-            src="/kg_logo.jpg"
-            alt="KG Logo"
-            className="w-14 h-14 sm:w-20 h-20 object-cover rounded-md"
+            src="/Assests/Other/KG%20logo%20-%20round%2C%20no%20background.png"
+            alt={contact.companyName}
+            className="h-10 w-10 rounded-full object-contain"
           />
-          <div className="leading-snug">
-            <h1 className="text-xl md:text-3xl font-bold text-[#1944aa] mb-0 mt-2">
-              KG Training & Placements
-            </h1>
-            {/* <p className="text-xs sm:text-sm italic text-blue-950 mt-0">
-              Banking Education Redefined
-            </p> */}
-          </div>
-        </div>
+          <span>
+            KG <span className="text-brand">Training &amp; Placements</span>
+          </span>
+        </Link>
 
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex items-center space-x-6">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={cn(
-                'text-gray-700 hover:text-primary-600 transition-colors font-medium px-3 py-2 rounded-md',
-                isActive(link.path) ? 'text-primary-600 font-semibold' : 'text-gray-700 hover:text-primary-600'
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Button className="ml-4" onClick={scrollToRegistration}>
-            Register now
-          </Button>
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50/80 p-1 xl:flex"
+        >
+          {items}
         </nav>
 
-        {/* Mobile Button */}
-        <div className="md:hidden">
-          <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700">
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </Container>
+        <button
+          type="button"
+          onClick={handleDemoClick}
+          className="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-brand/90 xl:block"
+        >
+          Free Demo Class
+        </button>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-white px-4 pb-4 space-y-2 shadow-lg">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              onClick={() => setIsOpen(false)}
-              className={cn(
-                'block px-3 py-2 rounded-md text-base font-medium',
-                isActive(link.path)
-                  ? 'bg-primary-50 text-primary-600'
-                  : 'text-gray-700 hover:bg-gray-50 hover:text-gray-900'
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <div className="pt-4 pb-2 border-t border-gray-200">
-            <Button className="w-full" onClick={scrollToRegistration}>
-              Register now
-            </Button>
-          </div>
-        </div>
+        <button
+          type="button"
+          className="rounded-full border border-slate-200 p-2 text-ink xl:hidden"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label="Menu"
+          aria-expanded={open}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {open && (
+        <nav
+          aria-label="Mobile navigation"
+          className="flex flex-col gap-1 border-t border-slate-100 bg-white px-5 pb-5 pt-3 xl:hidden"
+        >
+          {items}
+          <button
+            type="button"
+            onClick={handleDemoClick}
+            className="mt-2 rounded-full bg-brand px-5 py-3 text-center text-sm font-bold text-white"
+          >
+            Free Demo Class
+          </button>
+        </nav>
       )}
     </header>
   );
-};
-
-export default Navbar;
+}
