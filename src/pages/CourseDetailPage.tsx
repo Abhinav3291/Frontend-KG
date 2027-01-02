@@ -113,12 +113,12 @@ export default function CourseDetailPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="sticky top-24 rounded-3xl bg-ink p-8 text-white shadow-xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-brand-light">
+            <div className="sticky top-24 rounded-[20px] border border-brand/15 bg-soft p-6 text-ink shadow-sm sm:p-8">
+              <span className="text-xs font-bold uppercase tracking-widest text-brand">
                 Enroll or Enquire
               </span>
-              <h3 className="mt-2 text-2xl font-extrabold">Book a Free Demo Class</h3>
-              <p className="mt-2 text-sm text-slate-300">
+              <h3 className="mt-2 text-2xl font-extrabold text-ink">Book a Free Demo Class</h3>
+              <p className="mt-2 text-sm text-slate-600">
                 Fees and next batch dates are shared directly with students on inquiry.
               </p>
 
@@ -133,7 +133,7 @@ export default function CourseDetailPage() {
                   href={contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/20"
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-brand/30 bg-white px-6 py-3.5 text-sm font-bold text-brand transition-colors hover:bg-brand hover:text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Ask on WhatsApp

@@ -15,6 +15,7 @@ export interface Course {
   summary: string;
   eligibility: string;
   mode: string;
+  image: string;
   duration?: string;
   nextBatch?: string;
   fee?: string;
@@ -29,6 +30,7 @@ export const courses: Course[] = [
     duration: '45 days',
     mode: 'Live & Online',
     eligibility: '12th pass and above',
+    image: '/Assests/Baba%20Farid%20Group%20of%20Institutions%20Deon/Session%20Photo%201.jpg',
     summary: 'Banking operations, loans, KYC, customer handling and stock market basics, with interview preparation.',
     topics: [
       'Accounts, deposits, KYC and branch working',
@@ -45,6 +47,7 @@ export const courses: Course[] = [
     duration: '3 months',
     mode: 'Live & Online',
     eligibility: '12th pass and above',
+    image: '/Assests/RIMT%20University%20Mandi%20Gobindgarh/Photo%201.jpg',
     summary: 'Run ads, rank on Google, create content with AI and sell on online marketplaces.',
     topics: [
       'Google, Meta, LinkedIn and X ads',
@@ -62,6 +65,7 @@ export const courses: Course[] = [
     duration: '12 weeks',
     mode: 'Live & Online',
     eligibility: 'B.Com and BBA graduates',
+    image: '/Assests/MIMIT%20Malout/Photo%201.jpg',
     summary: 'Practical training for finance operations and audit roles, using a sample company.',
     topics: [
       'Accounting, Tally Prime, GST and TDS',
@@ -77,6 +81,7 @@ export const courses: Course[] = [
     name: 'Stock Market and Trading',
     mode: 'Live & Online',
     eligibility: '12th pass and above',
+    image: '/images/hero/stock.jpg',
     summary: 'Read charts, understand companies, manage risk and build a disciplined investing habit.',
     topics: [
       'How the stock market works',

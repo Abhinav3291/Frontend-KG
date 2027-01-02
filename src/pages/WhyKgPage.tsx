@@ -51,19 +51,16 @@ export default function WhyKgPage() {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-5 py-14 text-center md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <span className="inline-block rounded-full bg-soft px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand">
-            Built For Outcomes
-          </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink md:text-5xl">
+      <section className="dots border-b border-slate-100 px-4 py-6 text-center sm:px-6 md:py-8 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
             Why <span className="text-brand">KG Training &amp; Placements</span>
           </h1>
-          <p className="mt-4 text-base text-slate-600 md:text-lg">
-            Bridging ambitious learners and corporate hiring teams with practical, live online training.
+          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
+            Bridging ambitious learners and corporate hiring teams with practical online training.
           </p>
 
-          <div className="mt-8 inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
+          <div className="mt-4 inline-flex rounded-full border border-slate-200 bg-white p-1 shadow-sm">
             <button
               type="button"
               onClick={() => setActiveTab('students')}
@@ -123,19 +120,19 @@ export default function WhyKgPage() {
       </section>
 
       {/* Partner With Us */}
-      <section className="bg-ink py-16 text-white">
-        <div className="mx-auto max-w-5xl px-5 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-white">
-            <Handshake className="h-7 w-7" />
+      <section className="border-t border-brand/10 bg-soft py-8 text-ink md:py-12">
+        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-brand shadow-sm">
+            <Handshake className="h-6 w-6" />
           </div>
-          <h2 className="mt-5 text-3xl font-extrabold md:text-4xl">Partner With Us</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-300 md:text-base">
+          <h2 className="mt-4 text-2xl font-extrabold md:text-3xl">Partner With Us</h2>
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 md:text-base">
             Hiring for banking, finance, sales, or digital marketing roles, or hosting a college placement workshop? Connect with our team in Bathinda.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-bold text-white"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white"
             >
               <Building2 className="h-4 w-4" />
               Corporate Partnership Inquiry
@@ -144,7 +141,7 @@ export default function WhyKgPage() {
               href={contact.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-bold text-white hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-white px-6 py-3 text-sm font-bold text-brand hover:bg-brand hover:text-white"
             >
               <Briefcase className="h-4 w-4" />
               WhatsApp Our Team

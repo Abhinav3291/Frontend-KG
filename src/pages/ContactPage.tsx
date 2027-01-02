@@ -104,16 +104,13 @@ const ContactPage: React.FC = () => {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-5 py-14 text-center md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <span className="inline-block rounded-full bg-soft px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand">
-            Get In Touch
-          </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink md:text-5xl">
+      <section className="dots border-b border-slate-100 px-4 py-6 text-center sm:px-6 md:py-8 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
             Contact <span className="text-brand">KG Training &amp; Placements</span>
           </h1>
-          <p className="mt-4 text-base text-slate-600 md:text-lg">
-            Book a Free Demo Class, ask about course fees and upcoming batches, or connect for corporate hiring.
+          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
+            Book a Free Demo Class, ask about batches, or connect for corporate hiring.
           </p>
         </div>
       </section>
@@ -122,25 +119,25 @@ const ContactPage: React.FC = () => {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Contact Details */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl bg-ink p-8 text-white shadow-xl">
-              <h2 className="text-2xl font-extrabold">Bathinda Office</h2>
-              <p className="mt-2 text-sm text-slate-300">
+            <div className="rounded-[20px] border border-brand/15 bg-soft p-6 text-ink shadow-sm sm:p-8">
+              <h2 className="text-2xl font-extrabold text-brand">Bathinda Office</h2>
+              <p className="mt-2 text-sm text-slate-600">
                 Reach out by phone, email, or WhatsApp for quick answers.
               </p>
 
-              <div className="mt-7 space-y-5 text-sm">
+              <div className="mt-6 space-y-4 text-sm text-ink">
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-light" />
+                  <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand" />
                   <span>{contact.address}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 flex-shrink-0 text-brand-light" />
+                  <Phone className="h-5 w-5 flex-shrink-0 text-brand" />
                   <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className="hover:underline">
                     {contact.phone}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 flex-shrink-0 text-brand-light" />
+                  <Mail className="h-5 w-5 flex-shrink-0 text-brand" />
                   <a href={`mailto:${contact.email}`} className="break-all hover:underline">
                     {contact.email}
                   </a>
@@ -263,7 +260,7 @@ const ContactPage: React.FC = () => {
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                  className="mt-1.5 w-full resize-none rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   placeholder="Tell us what you are looking for..."
                 />
                 {errors.message && <p className="mt-1 text-xs text-rose-600">{errors.message}</p>}

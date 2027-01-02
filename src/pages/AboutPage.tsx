@@ -12,16 +12,21 @@ export default function AboutPage() {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-5 py-14 md:py-20">
+      <section className="dots border-b border-slate-100 px-4 py-6 text-center sm:px-6 md:py-8 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
+            About <span className="text-brand">KG Training &amp; Placements</span>
+          </h1>
+          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
+            Bridging degrees and corporate careers from campus to corporate.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-100 px-4 py-12 sm:px-6 md:py-[72px] lg:px-8">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <span className="inline-block rounded-full bg-soft px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand">
-              About KG
-            </span>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-ink md:text-5xl">
-              Campus to <span className="text-brand">Corporate.</span>
-            </h1>
-            <div className="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-soft shadow-xl">
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-soft shadow-xl">
               <img
                 src="/images/about.png"
                 alt="KG Training & Placements team"

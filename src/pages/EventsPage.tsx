@@ -14,15 +14,12 @@ const EventsPage = () => {
 
   return (
     <div className="bg-white">
-      <section className="dots border-b border-slate-100 px-5 py-14 text-center md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <span className="inline-block rounded-full bg-soft px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand">
-            Outreach &amp; Ceremonies
-          </span>
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink md:text-5xl">
+      <section className="dots border-b border-slate-100 px-4 py-6 text-center sm:px-6 md:py-8 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink md:text-[36px]">
             Events &amp; <span className="text-brand">College Visits</span>
           </h1>
-          <p className="mt-4 text-base text-slate-600 md:text-lg">
+          <p className="mt-1 truncate text-sm text-slate-600 md:text-base">
             Campus sessions, internships, certificate ceremonies, and community events across Punjab.
           </p>
         </div>

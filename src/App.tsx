@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import HomeHero from './components/HomeHero.tsx';
 import Partners from './components/Partners.tsx';
 import { HomeBottomSections, HomeMiddleSections } from './components/HomeSections.tsx';
@@ -12,8 +13,10 @@ import AboutPage from './pages/AboutPage.tsx';
 import CoursesPage from './pages/CoursesPage.tsx';
 import CourseDetailPage from './pages/CourseDetailPage.tsx';
 import PlacementsPage from './pages/PlacementsPage.tsx';
+import GalleryPage from './pages/GalleryPage.tsx';
 import WhyKgPage from './pages/WhyKgPage.tsx';
 import EventsPage from './pages/EventsPage.tsx';
+import VerifyLookupPage from './pages/VerifyLookupPage.tsx';
 import VerifyCertificate from './pages/VerifyCertificate.tsx';
 
 // Admin Imports (unchanged)
@@ -21,6 +24,14 @@ import AdminLogin from './Admin/pages/AdminLogin.tsx';
 import AdminLayout from './Admin/pages/AdminLayout.tsx';
 import AdminCertificates from './Admin/pages/AdminCertificates.tsx';
 import ProtectedRoute from './components/ProtectedRoute.tsx';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 const MainLayout = () => (
   <>
@@ -47,7 +58,8 @@ const HomePage = () => (
 const App = () => {
   return (
     <Router>
-      <div className="min-h-screen overflow-x-hidden font-sans text-ink">
+      <ScrollToTop />
+      <div className="overflow-x-hidden font-sans text-ink">
         <Routes>
           {/* Main Website Routes */}
           <Route element={<MainLayout />}>
@@ -57,8 +69,10 @@ const App = () => {
             <Route path="/courses" element={<CoursesPage />} />
             <Route path="/courses/:slug" element={<CourseDetailPage />} />
             <Route path="/placements" element={<PlacementsPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/why-kg" element={<WhyKgPage />} />
             <Route path="/events" element={<EventsPage />} />
+            <Route path="/verify" element={<VerifyLookupPage />} />
           </Route>
 
           {/* Standalone Pages (unchanged) */}

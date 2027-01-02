@@ -5,14 +5,8 @@
 @tailwind utilities;
 
 html {
-  scroll-padding-top: 80px;
+  scroll-padding-top: 72px;
   scroll-behavior: smooth;
-}
-
-html,
-body,
-#root {
-  height: 100%;
 }
 
 body {

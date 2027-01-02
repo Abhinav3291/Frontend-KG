@@ -45,6 +45,7 @@ export interface RegistrationData {
   name: string;
   email: string;
   phone?: string;
+  city?: string;
   address?: string;
   comment?: string;
   course: string;
